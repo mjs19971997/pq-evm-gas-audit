@@ -56,6 +56,57 @@ The harness therefore measures with a call-only bracket and reports preparation
 cost separately, so that a verification figure does not depend on how its test
 vectors reached memory.
 
+## Counting instead of measuring: SLH-DSA hash invocations
+
+Some questions cannot be answered by measurement, because the thing to measure
+does not exist. No Solidity verifier exists for FIPS 205 security levels 3 or 5,
+and writing one would measure our own coding rather than the algorithm — the
+spread between two implementations of a single scheme is 6.6x in this very
+repository. So for those levels the approach is to count rather than measure.
+
+`scripts/slhdsa_hash_counts.py` emits the exact number of hash invocations one
+SLH-DSA verification performs, split by primitive and by component, from the
+parameter set alone. It needs no verifier and no dependencies beyond the
+standard library.
+
+```sh
+python scripts/slhdsa_hash_counts.py                     # all 12 FIPS 205 sets
+python scripts/slhdsa_hash_counts.py SLH-DSA-SHA2-192s   # one set
+python scripts/slhdsa_hash_counts.py \
+    --params n=16,h=22,d=1,hp=22,a=24,k=6,lgw=2,m=21 \
+    --family sha2 --name SLH-DSA-SHA2-128-24             # any set, standardised or not
+```
+
+Every formula carries its FIPS 205 clause reference in a comment — Algorithm 8
+for the WOTS+ chains and their compression, 11 and 13 for the hypertree, 17 for
+FORS, 20 for the message hash, Sections 11.1 and 11.2.x for which primitive each
+function uses — so a reader can check each count against the standard instead of
+trusting the script.
+
+It self-validates on every run. Signature sizes are recomputed from the
+parameters and checked against Table 2 for all twelve approved sets, which
+catches a mistyped parameter; the closed form `H = k*a + d*h'` is checked against
+the two counts instrumented from independent reference implementations (231 and
+166); and the primitive assignment is checked to keep `F` on SHA-256 at
+categories 3 and 5, which is the structural point the counts exist to make.
+
+That point is worth stating here. At levels 3 and 5 only `H`, `T_l` and `H_msg`
+become SHA-512. `F`, the Winternitz chain function and by far the most-called
+primitive, stays SHA-256. "Levels 3 and 5 use SHA-512" is true but misleading:
+the dominant work never leaves SHA-256, so a SHA-512 precompile is necessary but
+not sufficient to make those levels practical.
+
+The script is careful about what it does not know. Winternitz chain counts
+depend on the message digest, so it prints the exact worst case alongside an
+uncalibrated uniform-digit expectation and labels which is which. Only the worst
+case is a bound. And counts are not costs: hash counts fix a reliable lower bound
+on gas and do not predict a total, because the per-call overhead around each hash
+is an implementation property that was measured to differ by more than 3x between
+two implementations.
+
+`scripts/fips205_floor.py` computes the companion EIP-7623 calldata floor, which
+depends only on signature size and so is also available without a verifier.
+
 ## Reproducing
 
 ```sh
