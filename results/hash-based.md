@@ -1472,3 +1472,54 @@ Also recorded, per the note accompanying this task: **no Solidity verifier exist
 domain for the full FIPS 205 192 or 256 parameter sets**, so that part of the coverage gap is not
 closable and stays a stated limitation. This probe did not search for one beyond the survey in §1
 and A3, and makes no claim about it.
+
+## F8. Statement for the record
+
+The four facts this addendum establishes, stated plainly so they can be lifted into the paper
+without re-reading F1–F7. This track is closed; the JS route was not attempted and will not be.
+
+1. **Coverage for SLH-DSA-SHA2-128-24 is two positive vectors and 789 negative cases, none
+   accepted.** No third vector exists in the committed data: exactly two distinct 7,712-character
+   (3,856-byte) signatures are present repository-wide, confirmed with boundary assertions on
+   **both** sides of the match.
+
+2. **The FFI gate is a missing compiled artefact, not an interpreter path.** The parallel session's
+   `bin/python.exe` fix does not transfer: `fast_signer.py` is a wrapper around a C binary
+   (`signers/sphincsplus-128-24/slhdsa-sha2-128-24`) and refuses to run without it, and no compiler
+   is present on this machine — `gcc`, `cc`, `clang`, `cl`, `make` and `mingw32-make` are all
+   absent.
+
+3. **The pure-Python signer is correct and runs unmodified**, producing a self-verifying signature
+   at reduced parameters and reproducing the pinned KAT's `pk_seed`. Its cost at the NIST parameters
+   is **13.3 hours per vector**. To be exact about what that figure is: it is not a wall-clock
+   measurement of a full-parameter run, which was never performed. It is 2,600,468,472 SHA-256
+   invocations — counted exactly from the signer's own loop bounds — divided by an effective rate of
+   54,127 hashes/sec, measured at two problem sizes that agree to 95.6% across a fourfold change in
+   work. The paper should describe it as a derived cost on a measured rate, not as a timed run.
+
+4. **The JavaScript route is untested, not disproved.** The reason it is untested is a permission
+   boundary in this environment, not a property of the repository, the signer or the scheme. The
+   write-up must not imply otherwise. Its dependencies installed cleanly and the repository ships
+   its own validation gate for it; whether it would in fact produce a sweep here is simply unknown.
+
+A fifth point, kept because it costs nothing and is the study's own error class appearing in its own
+tooling: the first pass of the committed-vector census reported **61** candidate signatures. The
+pattern lacked a left boundary and was matching the final 7,712 characters of longer signatures
+belonging to other schemes. The corrected pattern finds **two**. A count that looked like broad
+coverage was an artefact of an unstated matching rule — which is, in miniature, the thesis.
+
+### On the route not taken
+
+Two independent reasons, both of which stand on their own.
+
+The first is procedural: this environment's permission controls declined the patch step, and a
+declined permission is not something to route around with another tool, in smaller pieces, or
+through a script. It was not retried.
+
+The second is evidential, and would apply even with authorisation in hand: generating test vectors
+by rewriting the source of an installed cryptographic dependency yields weaker provenance than the
+two vectors already held, one of which its authors verified on-chain on two public networks. A study
+whose argument is that unstated conditions destroy comparability cannot widen its own coverage by
+patching a crypto library and present the result as validation. **Two well-provenanced positives
+plus 789 negatives with none accepted is the stronger position**, and it is the one this report
+takes.

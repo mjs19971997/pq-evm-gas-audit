@@ -1,0 +1,26 @@
+=== ETHDILITHIUM, matched 32-byte message, immune bracket ===
+  NIST-compliant (SHAKE)      : 8,100,243
+  EVM-adapted   (keccak PRNG) : 4,833,397
+  gap                         : 3,266,846   (1.68x)
+
+=== hash-site decomposition, each measured in a FRESH frame ===
+  site 1  mu        = H(tr || M')  NIST   228,076   ETH     803   delta   227,273
+  site 2  finalHash = H(mu || w1)  NIST 1,436,627   ETH   1,073   delta 1,435,554
+  site 3  sampleInBall(cTilde)     NIST   543,665   ETH  25,980   delta   517,685
+  TOTAL hash term                  NIST 2,208,368   ETH  27,856   delta 2,180,512
+
+  hash term as share of the gap : 66.7%
+  residual                      : 1,086,334  (33.3%)
+
+=== share of ABSOLUTE verifier cost (a different question) ===
+  ETHDILITHIUM NIST : hash 2,208,368 of 8,100,243 = 27.3%
+  ETHDILITHIUM ETH  : hash 27,856 of 4,833,397 = 0.6%
+
+=== cross-scheme comparison of the two DIFFERENT decompositions ===
+  A) hash share of the COMPLIANT-vs-ADAPTED GAP
+     Falcon-512   : 2,090,355 of 2,350,732 = 88.9%
+     ML-DSA-44    : 2,180,512 of 3,266,846 = 66.7%  (>= this; 100% structurally)
+  B) hash share of ONE COMPLIANT verifier's ABSOLUTE cost
+     Falcon-512 NIST      : 2,184,166 of 3,770,636 = 57.9%
+     ETHDILITHIUM NIST    : 2,208,368 of 8,100,243 = 27.3%
+     Fireblocks ML-DSA-44 : 406,430 of 1,231,163 = 33.0%  (Addendum A.2)

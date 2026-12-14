@@ -1,1 +1,32 @@
 Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 140.90s
+Compiler run successful!
+
+Ran 6 tests for test/ProbeE_dilithium_matched.t.sol:ProbeEMatched
+[PASS] test_K4a_mu_NIST() (gas: 231932)
+Logs:
+  K4a site1 mu        NIST: 228076
+
+[PASS] test_K4b_mu_ETH() (gas: 4552)
+Logs:
+  K4b site1 mu        ETH : 803
+
+[PASS] test_K4c_final_NIST() (gas: 1440535)
+Logs:
+  K4c site2 finalHash NIST: 1436627
+
+[PASS] test_K4d_final_ETH() (gas: 4883)
+Logs:
+  K4d site2 finalHash ETH : 1073
+
+[PASS] test_K4e_sib_NIST() (gas: 547423)
+Logs:
+  K4e site3 sampleInB NIST: 543665
+
+[PASS] test_K4f_sib_ETH() (gas: 29373)
+Logs:
+  K4f site3 sampleInB ETH : 25980
+
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 25.02ms (27.56ms CPU time)
+
+Ran 1 test suite in 39.05ms (25.02ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)

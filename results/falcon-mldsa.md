@@ -1537,3 +1537,162 @@ calldata under R4 is now done in §G.3.
 | `logs/ethdilithium_viair_build.log` | matched-codegen build, `EXIT=0` |
 | `logs/ethdilithium_viair_measure.log` | immune-bracket figures under via-IR |
 | `logs/viair_fairness_math.log` | the deltas and ratios above |
+
+---
+
+# Addendum I — ETHDILITHIUM compliant vs EVM-adapted, on matched input
+
+Closes the last open item of §F.3. §1–8 and Addenda A–H are unchanged. **This addendum
+qualifies a headline claim rather than confirming it; §I.5 states how.**
+
+## I.1 Re-signing, and what made it possible
+
+§F.1 could not pair `ZKNOX_dilithium` against `ZKNOX_ethdilithium` because the repository's
+committed vectors carry a 33-byte message for one and a 528-byte message for the other, and
+ML-DSA hashes the message.
+
+No new signing code was needed. ETHDILITHIUM ships `pythonref/sig_sol.py`, which takes
+`(message, mode, seed)` with `mode ∈ {NIST, ETH}` and re-signs **the same message under
+either parameterisation**, and `src/ZKNOX_PythonSigner.sol` drives it through `vm.ffi`. The
+Addendum E route applied unchanged: a venv at `pythonref/myenv`, its dependencies installed
+(`pycryptodome==3.23.0`, `eth_abi`, `numpy`, `eth_account`, `polyntt` from the repository's
+own git reference), and the interpreter copied to `pythonref/myenv/bin/python.exe` so the
+hardcoded POSIX path resolves. No `fcntl` is involved here, so no stub was required at all.
+
+Both verifiers are therefore measured on **the same 32-byte message
+`0x1111…4444` and the same seed**, each signature freshly produced for its own mode.
+Compiler configuration is each project's own shipped setting, declared per row as argued in
+Addendum H.
+
+## I.2 Matched-input figures
+
+Addendum D immune bracket; solc 0.8.30+commit.73712a01, `optimizer_runs = 10000`,
+`evm_version = osaka`, `via_ir = false` (ETHDILITHIUM's shipped configuration).
+
+| Verifier | Hash construction | message | **immune bracket** |
+| --- | --- | --- | --- |
+| `ZKNOX_dilithium` | SHAKE-256 / SHAKE-128, **FIPS 204** | 32 B | **8,100,243** |
+| `ZKNOX_ethdilithium` | Keccak-256 PRNG, **not FIPS 204** | 32 B | **4,833,397** |
+| **gap** | | | **3,266,846 (1.68×)** |
+
+The NIST figure differs from §F.1's 8,129,744 by 29,501 (0.36 %) because that was a different
+committed vector with a 33-byte message and a different key; both stand, for their stated
+inputs. The §F.1 ratio against Fireblocks is unchanged in substance: 8,100,243 ÷ 1,225,581 =
+6.61× on this input, against 6.63× on the KAT vector.
+
+## I.3 The gap is hash-attributable by construction
+
+This is stronger than a percentage, and it is the reason the within-codebase comparison was
+worth doing. Both contracts import **the same arithmetic**:
+
+```
+ZKNOX_dilithium.sol     ZKNOX_ethdilithium.sol
+  nttFw                   nttFw                 <- ZKNOX_NTT_dilithium.sol
+  dilithiumCore1,2        dilithiumCore1,2      <- ZKNOX_dilithium_core.sol
+```
+
+and differ **only** in the XOF:
+
+| | `ZKNOX_dilithium` | `ZKNOX_ethdilithium` |
+| --- | --- | --- |
+| challenge sampling | `sampleInBallNist` | `sampleInBallKeccakPrng` |
+| XOF primitives | `CtxShake`, `shakeUpdate`, `shakeDigest` | `KeccakPrng`, `initPrng`, `refill` |
+
+There is no NTT or matrix-vector difference to find: it is literally the same functions,
+compiled once. So **100 % of the 3,266,846 gap is attributable to the hash substitution and
+its immediate plumbing**, with codebase, compiler, key format, message and bracket all held
+fixed. That is the confounder-free version of the Falcon §4.2 comparison.
+
+## I.4 Measured decomposition of the three hash sites
+
+Each site measured in its **own test function at a low free-memory pointer**, applying this
+report's own Addendum D discipline. A first attempt measuring all six in one frame inflated
+the later ones — its `sampleInBall` figures came out 776,352 / 42,776 against the clean
+543,665 / 25,980, a 43 % overstatement, which is Addendum D reproducing itself inside this
+very measurement. The clean figures below match the repository's own benchmark
+(543,752 / 25,975) to within 0.02 %, which is the cross-check that they are right.
+
+| Site | NIST (SHAKE) | ETH (keccak PRNG) | delta |
+| --- | --- | --- | --- |
+| 1 · `mu = H(tr ‖ M′)` → 64 B | 228,076 | 803 | 227,273 |
+| 2 · `finalHash = H(mu ‖ w1Encode)` → 32 B | **1,436,627** | 1,073 | **1,435,554** |
+| 3 · `sampleInBall(cTilde)` | 543,665 | 25,980 | 517,685 |
+| **total hash term** | **2,208,368** | **27,856** | **2,180,512** |
+
+So the three principal hash sites account for **2,180,512 of the 3,266,846 gap = 66.7 %**,
+measured. Site 2 alone is 44 % of the gap: absorbing 768 bytes of packed `w1` through a
+Solidity SHAKE implementation is the single most expensive operation in the compliant
+verifier.
+
+**The remaining 33.3 % (1,086,334 gas) is hash-attributable by §I.3 but is not isolated by
+these three brackets, and this report does not claim to have attributed it.** Three
+synthetic single-call brackets on zero-filled inputs do not reproduce the hash-adjacent work
+in situ: the PRNG refill loop inside `sampleInBall`'s rejection sampling at real `cTilde`
+values, the byte packing that feeds each hash, and the differing output-squeeze paths. The
+66.7 % is therefore a **measured lower bound** on the hash term, and 100 % is the structural
+upper bound. Narrowing that interval would need instrumentation inside the verifier, which
+would change the artefact being measured.
+
+## I.5 Does the Falcon-specific conclusion survive? It needs qualifying
+
+The draft claims that for Falcon the hash accounts for 89 % of the compliant-versus-adapted
+gap, that the ML-DSA decomposition attributes only 33 % to hashing with 54 % in NTT and
+matrix-vector work, and therefore that *"hashing dominates post-quantum verification cost"*
+is Falcon-specific. **Those two percentages answer different questions, and putting them in
+one sentence conflates them.**
+
+**(A) Hash share of the compliant-versus-adapted gap:**
+
+| Scheme | hash term | gap | share |
+| --- | --- | --- | --- |
+| Falcon-512 (§4.2) | 2,090,355 | 2,350,732 | **88.9 %** |
+| ML-DSA-44, ETHDILITHIUM (§I.4) | ≥ 2,180,512 | 3,266,846 | **≥ 66.7 %**, 100 % structurally |
+
+**This generalises.** In both schemes the hash choice is what separates a compliant verifier
+from an EVM-adapted one, and in ML-DSA it is the *only* thing that separates them.
+
+**(B) Hash share of one compliant verifier's absolute cost:**
+
+| Verifier | hash term | total | share |
+| --- | --- | --- | --- |
+| Falcon-512 NIST (§4.1, §4.2) | 2,184,166 | 3,770,636 | **57.9 %** |
+| ML-DSA-44, Fireblocks (§A.2) | 406,430 | 1,231,163 | **33.0 %** |
+| ML-DSA-44, ETHDILITHIUM NIST (§I.4) | 2,208,368 | 8,100,243 | **27.3 %** |
+
+**This is where the schemes genuinely differ**, and the new measurement *corroborates* the
+draft's ML-DSA figure from an independent codebase: 27.3 % against Fireblocks' 33.0 %, two
+unrelated implementations agreeing that hashing is roughly a quarter to a third of ML-DSA's
+absolute verification cost, against Falcon's 58 %. Removing codebase as a confounder was the
+point of the exercise, and it held.
+
+**Recommended wording.** Not *"hashing dominates PQ verification cost, and that is
+Falcon-specific"* — as stated it is half right and reads as wholly wrong. Instead, as two
+claims:
+
+> The choice between a standard-conformant hash and an EVM-native substitute accounts for
+> most of the gap between a compliant and an EVM-adapted verifier in **both** schemes
+> measured — 88.9 % for Falcon-512, and for ML-DSA-44 a measured 66.7 % of a gap that is
+> 100 % hash-attributable by construction, since the two ETHDILITHIUM variants compile the
+> same arithmetic. **What does not generalise is the hash's share of absolute cost**: 57.9 %
+> for compliant Falcon-512, but 27.3 % and 33.0 % in two independent compliant ML-DSA-44
+> verifiers, whose cost is dominated instead by NTT and matrix-vector work. A conclusion
+> drawn from Falcon about where post-quantum verification spends its gas does not transfer
+> to ML-DSA; a conclusion about what makes conformance expensive does.
+
+The second half is, if anything, the more useful result for the roadmap, and it joins the
+§G.4 observation: EIP-8052 prices the SHAKE-256 and keccak hash-to-point precompiles
+identically at 1,000 gas, so the entire compliant-versus-adapted gap — 89 % of it for Falcon,
+all of it for ML-DSA — is an artefact of the EVM lacking a SHAKE opcode, and would vanish
+with the precompile that both camps are asking for.
+
+### Raw output
+
+| File | Contents |
+| --- | --- |
+| `logs/ethdil_venv.log` | signer environment setup |
+| `logs/ethdilithium_bench_matched.log` | the repository's own matched-input benchmarks (high-level bracket) |
+| `logs/ethdilithium_matched_immune.log` | §I.2 immune-bracket figures, and the one-frame decomposition |
+| `logs/ethdilithium_hashsites_clean.log` | §I.4 fresh-frame hash-site figures |
+| `logs/dilithium_gap_decomposition.log` | §I.4–I.5 arithmetic |
+
+Harness source: `harness/ProbeE_dilithium_matched.t.sol`.
