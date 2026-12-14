@@ -1,0 +1,24 @@
+# Foundry build output
+out/
+cache/
+broken/
+artifacts/
+
+# Third-party verifier checkouts (fetched by scripts/fetch-verifiers)
+vendor/
+repos/
+
+# Toolchain
+tools/
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+venv/
+myenv/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
