@@ -1,0 +1,26 @@
+# Force LF on every text file.
+#
+# This is not a style preference. A CRLF checkout of a test-vector file
+# silently reduced a 100-vector validation run to a single vector while the
+# inner counter still printed a success line; the suite's own guard caught it,
+# but a harness without such a guard would have reported a clean pass over 1%
+# of its corpus. Vector files and the harness that parses them must arrive
+# byte-identical on every platform.
+
+* text=auto eol=lf
+
+*.sol   text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf
+*.toml  text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.rsp   text eol=lf
+
+# PowerShell is the one exception: CRLF is its native convention.
+*.ps1   text eol=crlf
+
+# Never touch these.
+*.png   binary
+*.pdf   binary
+*.zip   binary
