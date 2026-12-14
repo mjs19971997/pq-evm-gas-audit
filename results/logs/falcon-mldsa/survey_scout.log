@@ -1,0 +1,40 @@
+
+### skalenetwork/xmss-solidity
+    licence=MIT  last_push=2026-10-08  stars=0  size=945KB
+    foundry.toml=yes   hardhat=no   .sol=15   .t.sol=7   truncated=False
+    vector-ish files: 10 e.g. ['reference/eips/assets/erc-draft-xmss-verification/vector-xmss-sha2_10_256.json', 'test/vectors', 'test/vectors/xmss_h10.json', 'test/vectors/xmss_h20.json']
+
+### skalenetwork/lms-solidity
+    licence=MIT  last_push=2026-10-08  stars=0  size=250KB
+    foundry.toml=yes   hardhat=no   .sol=4   .t.sol=2   truncated=False
+    vector-ish files: 5 e.g. ['py/gen_vectors.py', 'py/rfc_vectors.py', 'scripts/check_vectors.py', 'test/vectors']
+
+### QuipNetwork/hashsigs-solidity
+    licence=AGPL-3.0  last_push=2026-12-11  stars=11193  size=89400KB
+    foundry.toml=yes   hardhat=no   .sol=100   .t.sol=49   truncated=False
+    vector-ish files: 26 e.g. ['dev/export-account-vectors.sh', 'dev/reencode-account-vectors.sh', 'test/HashSuiteKat.t.sol', 'test/SHRINCSAccountVectorExport.t.sol']
+
+### dzimbeck/LadderOTS
+    licence=None  last_push=2026-09-25  stars=0  size=41KB
+    foundry.toml=NO   hardhat=no   .sol=1   .t.sol=0   truncated=False
+    vector-ish files: 0 -- none found
+
+### CruzMolina/lean-sphincs-evm
+    licence=MIT  last_push=2026-12-05  stars=4  size=645KB
+    foundry.toml=yes   hardhat=no   .sol=68   .t.sol=23   truncated=False
+    vector-ish files: 17 e.g. ['lib/forge-std/test/fixtures', 'lib/forge-std/test/fixtures/broadcast.log.json', 'lib/forge-std/test/fixtures/config.toml', 'lib/forge-std/test/fixtures/test.json']
+
+### lfglabs-dev/SPHINCS-
+    licence=None  last_push=2026-10-24  stars=0  size=1950KB
+    foundry.toml=yes   hardhat=no   .sol=34   .t.sol=17   truncated=False
+    vector-ish files: 3 e.g. ['signers/slhvk-sha2-128-24/kat-counter0.json', 'test/SLH-DSA-SHA2-128-24-JsonKAT.t.sol', 'test/SLH-DSA-SHA2-128-24-KAT.t.sol']
+
+### dallonby/pq-multisig-slhdsa
+    licence=MIT  last_push=2026-12-04  stars=0  size=2664KB
+    foundry.toml=yes   hardhat=no   .sol=12   .t.sol=4   truncated=False
+    vector-ish files: 9 e.g. ['test/SLHDSAAcvp.t.sol', 'test/vectors', 'test/vectors/acvp', 'test/vectors/acvp/sha2_128s_keyGen.json']
+
+### ethereum/leanxmss-evm-verifier
+    licence=None  last_push=2026-12-13  stars=6  size=4271KB
+    foundry.toml=yes   hardhat=no   .sol=19   .t.sol=7   truncated=False
+    vector-ish files: 1505 e.g. ['contracts/test/Vectors.t.sol', 'contracts/test/helpers/LeanXmssVectors.sol', 'vectors', 'vectors/README.md']

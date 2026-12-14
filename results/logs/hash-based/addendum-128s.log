@@ -1,0 +1,135 @@
+Compiling 8 files with Solc 0.8.39
+Solc 0.8.39 finished in 42.91s
+Compiler run successful!
+
+Ran 8 tests for test/Slhdsa128s.t.sol:Slhdsa128sTest
+[PASS] test_128s_optimized_acvp_external_tc258() (gas: 2896451)
+Logs:
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): calldata bytes: 9092
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): calldata zero bytes: 258
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): free-memory pointer at bracket start: 26272
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): execution gas (call, warm): 597662
+
+[PASS] test_128s_optimized_acvp_external_tc263() (gas: 4153918)
+Logs:
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): calldata bytes: 15812
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): calldata zero bytes: 303
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): free-memory pointer at bracket start: 39712
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): execution gas (call, warm): 612973
+
+[PASS] test_128s_optimized_acvp_internal_tc427() (gas: 2763824)
+Logs:
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): calldata bytes: 8292
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): calldata zero bytes: 166
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): free-memory pointer at bracket start: 24704
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): execution gas (call, warm): 608287
+
+[PASS] test_128s_optimized_acvp_internal_tc428() (gas: 2996898)
+Logs:
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): calldata bytes: 9636
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): calldata zero bytes: 189
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): free-memory pointer at bracket start: 27392
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): execution gas (call, warm): 601555
+
+[FAIL: SLH-DSA-SHA2-128s optimized verifyDigest32: a valid ACVP signature was rejected] test_128s_optimized_digest32() (gas: 668719)
+[PASS] test_128s_reference_acvp_external_tc258() (gas: 9719352)
+Logs:
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): signature bytes: 7856
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): calldata bytes: 9092
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): calldata zero bytes: 258
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): free-memory pointer at bracket start: 26272
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): execution gas (call, warm): 4009090
+
+[FAIL: SLH-DSA-SHA2-128s reference verifyDigest32: a valid ACVP signature was rejected] test_128s_reference_digest32() (gas: 4336093)
+[PASS] test_128s_rejection_semantics() (gas: 10857687)
+Logs:
+  128s optimized: accepted (must be 0): 0
+  128s optimized: rejected by returning false: 18
+  128s optimized: rejected by reverting: 0
+
+Suite result: FAILED. 6 passed; 2 failed; 0 skipped; finished in 315.00ms (656.08ms CPU time)
+
+Ran 13 tests for test/Addendum.t.sol:AddendumTest
+[PASS] test_neg_control_pinned_vector_still_verifies() (gas: 148500)
+[PASS] test_neg_slhDsa_mutated_message_every_bit() (gas: 44782657)
+Logs:
+  mutated message (256 bit flips): accepted (must be 0): 0
+  mutated message (256 bit flips): rejected by returning false: 256
+  mutated message (256 bit flips): rejected by reverting: 0
+
+[PASS] test_neg_slhDsa_mutated_signature_every_byte_boundary() (gas: 2486761)
+Logs:
+  mutated signature: accepted (must be 0): 0
+  mutated signature: rejected by returning false: 17
+  mutated signature: rejected by reverting: 0
+
+[PASS] test_neg_slhDsa_swapped_key_halves() (gas: 178542)
+Logs:
+  swapped key halves: accepted (must be 0): 0
+  swapped key halves: rejected by returning false: 1
+  swapped key halves: rejected by reverting: 0
+
+[PASS] test_neg_slhDsa_wrong_public_key_every_bit() (gas: 71368342)
+Logs:
+  wrong public key (512 bit flips): accepted (must be 0): 0
+  wrong public key (512 bit flips): rejected by returning false: 256
+  wrong public key (512 bit flips): rejected by reverting: 256
+
+[PASS] test_neg_slhDsa_wrong_signature_length() (gas: 52063)
+Logs:
+  wrong signature length: accepted (must be 0): 0
+  wrong signature length: rejected by returning false: 0
+  wrong signature length: rejected by reverting: 3
+
+[PASS] test_reconfirm_layered_fmp_1MB() (gas: 2339865)
+Logs:
+  leanSPHINCS-layered v0 (fmp advanced ~1 MB): free-memory pointer at bracket start: 1016000
+  leanSPHINCS-layered v0 (fmp advanced ~1 MB): execution gas (call, warm): 82062
+
+[PASS] test_reconfirm_leanSphincs() (gas: 179210)
+Logs:
+  leanSPHINCS: free-memory pointer at bracket start: 11808
+  leanSPHINCS: execution gas (call, warm): 81919
+
+[PASS] test_reconfirm_leanSphincsLayered() (gas: 181285)
+Logs:
+  leanSPHINCS-layered v0: free-memory pointer at bracket start: 15936
+  leanSPHINCS-layered v0: execution gas (call, warm): 82062
+
+[PASS] test_reconfirm_leanSphincs_fmp_1MB() (gas: 2321360)
+Logs:
+  leanSPHINCS (fmp advanced ~1 MB): free-memory pointer at bracket start: 1011840
+  leanSPHINCS (fmp advanced ~1 MB): execution gas (call, warm): 81919
+
+[PASS] test_reconfirm_leanSphincs_fmp_3MB() (gas: 18048720)
+Logs:
+  leanSPHINCS (fmp advanced ~3 MB): free-memory pointer at bracket start: 3011840
+  leanSPHINCS (fmp advanced ~3 MB): execution gas (call, warm): 81919
+
+[PASS] test_reconfirm_slhDsa_128_24() (gas: 292880)
+Logs:
+  SLH-DSA-SHA2-128-24: free-memory pointer at bracket start: 8192
+  SLH-DSA-SHA2-128-24: execution gas (call, warm): 139472
+
+[PASS] test_reconfirm_slhDsa_fmp_1MB() (gas: 2421805)
+Logs:
+  SLH-DSA-SHA2-128-24 (fmp advanced ~1 MB): free-memory pointer at bracket start: 1008256
+  SLH-DSA-SHA2-128-24 (fmp advanced ~1 MB): execution gas (call, warm): 139472
+
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 835.12ms (1.69s CPU time)
+
+Ran 2 test suites in 844.01ms (1.15s CPU time): 19 tests passed, 2 failed, 0 skipped (21 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/Slhdsa128s.t.sol:Slhdsa128sTest
+[FAIL: SLH-DSA-SHA2-128s optimized verifyDigest32: a valid ACVP signature was rejected] test_128s_optimized_digest32() (gas: 668719)
+[FAIL: SLH-DSA-SHA2-128s reference verifyDigest32: a valid ACVP signature was rejected] test_128s_reference_digest32() (gas: 4336093)
+
+Encountered a total of 2 failing tests, 19 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

@@ -1,0 +1,29 @@
+Compiling 6 files with Solc 0.8.39
+Solc 0.8.39 finished in 4.78s
+Compiler run successful!
+
+Ran 3 tests for test/Bench.t.sol:BenchTest
+[PASS] test_leanSphincs() (gas: 3424911)
+Logs:
+  leanSPHINCS: signature bytes: 5646
+  leanSPHINCS: calldata bytes: 5860
+  leanSPHINCS: calldata zero bytes: 170
+  leanSPHINCS: execution gas (call, warm): 82881
+
+[PASS] test_leanSphincsLayered_v0() (gas: 4561805)
+Logs:
+  leanSPHINCS-layered v0: signature bytes: 7740
+  leanSPHINCS-layered v0: calldata bytes: 7908
+  leanSPHINCS-layered v0: calldata zero bytes: 165
+  leanSPHINCS-layered v0: execution gas (call, warm): 88627
+
+[PASS] test_slhDsaSha2_128_24() (gas: 2533480)
+Logs:
+  SLH-DSA-SHA2-128-24: signature bytes: 3856
+  SLH-DSA-SHA2-128-24: calldata bytes: 4036
+  SLH-DSA-SHA2-128-24: calldata zero bytes: 152
+  SLH-DSA-SHA2-128-24: execution gas (call, warm): 139061
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 47.01ms (92.15ms CPU time)
+
+Ran 1 test suite in 59.10ms (47.01ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

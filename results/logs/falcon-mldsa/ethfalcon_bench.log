@@ -1,0 +1,58 @@
+No files changed, compilation skipped
+
+Ran 13 tests for test/Benchmarks.t.sol:Benchmark
+[PASS] testBenchDecompressKAT() (gas: 454416)
+Logs:
+  Decompress KAT cost:    450514
+
+[PASS] testBenchDecompressKATandNTTCompact() (gas: 948625)
+Logs:
+  Decompress KAT and NTT Compact cost:    944714
+
+[PASS] testBenchEpervierEVM() (gas: 1594828)
+Logs:
+  Verify Epervier EVM cost:   1576883
+
+[PASS] testBenchFalconCore() (gas: 1418805)
+Logs:
+  Falcon core cost:       1314942
+
+[PASS] testBenchHashToPointEVM() (gas: 375859)
+Logs:
+  EVM HashToPoint cost:   93811
+
+[PASS] testBenchHashToPointNIST() (gas: 2466436)
+Logs:
+  NIST HashToPoint cost:  2184166
+
+[PASS] testBenchVerifyERC7913EVM() (gas: 1720641)
+Logs:
+  Verify ERC-7913 EVM cost:   1334625
+
+[PASS] testBenchVerifyERC7913NIST() (gas: 4071443)
+Logs:
+  Verify ERC-7913 NIST cost:  3685406
+
+[PASS] testBenchVerifyEVM() (gas: 1432038)
+Logs:
+  Verify EVM cost:        1419904
+
+[PASS] testBenchVerifyNIST() (gas: 3782791)
+Logs:
+  Verify NIST cost:       3770636
+
+[PASS] testBenchVerifyNISTCompliant() (gas: 4720312)
+Logs:
+  Verify NIST compliant cost: 4713576
+
+[PASS] testBenchmarkNTT() (gas: 501034)
+Logs:
+  NTT cost:               497562
+
+[PASS] testBenchmarkiNTT() (gas: 532557)
+Logs:
+  iNTT cost:              529086
+
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 85.41ms (286.26ms CPU time)
+
+Ran 1 test suite in 99.95ms (85.41ms CPU time): 13 tests passed, 0 failed, 0 skipped (13 total tests)

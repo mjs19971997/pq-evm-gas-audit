@@ -1,0 +1,90 @@
+Compiling 10 files with Solc 0.8.39
+Solc 0.8.39 finished in 34.09s
+Compiler run successful!
+
+Ran 12 tests for test/Slhdsa128s.t.sol:Slhdsa128sTest
+[PASS] test_128s_optimized_acvp_external_tc258() (gas: 3193962)
+Logs:
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): calldata bytes: 9092
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): calldata zero bytes: 258
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): free-memory pointer at bracket start: 26272
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): execution gas (call, warm): 609678
+
+[PASS] test_128s_optimized_acvp_external_tc263() (gas: 4653131)
+Logs:
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): calldata bytes: 15812
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): calldata zero bytes: 303
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): free-memory pointer at bracket start: 39712
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): execution gas (call, warm): 624989
+
+[PASS] test_128s_optimized_acvp_internal_tc427() (gas: 3037160)
+Logs:
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): calldata bytes: 8292
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): calldata zero bytes: 166
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): free-memory pointer at bracket start: 24704
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): execution gas (call, warm): 620303
+
+[PASS] test_128s_optimized_acvp_internal_tc428() (gas: 3310594)
+Logs:
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): calldata bytes: 9636
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): calldata zero bytes: 189
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): free-memory pointer at bracket start: 27392
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): execution gas (call, warm): 613571
+
+[PASS] test_128s_optimized_digest32() (gas: 3067285)
+Logs:
+  SLH-DSA-SHA2-128s optimized verifyDigest32: signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verifyDigest32: calldata bytes: 8100
+  SLH-DSA-SHA2-128s optimized verifyDigest32: calldata zero bytes: 187
+  SLH-DSA-SHA2-128s optimized verifyDigest32: free-memory pointer at bracket start: 24256
+  SLH-DSA-SHA2-128s optimized verifyDigest32: execution gas (call, warm): 655300
+
+[PASS] test_128s_reference_acvp_external_tc258() (gas: 10772790)
+Logs:
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): signature bytes: 7856
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): calldata bytes: 9092
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): calldata zero bytes: 258
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): free-memory pointer at bracket start: 26272
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): execution gas (call, warm): 4399051
+
+[PASS] test_128s_reference_digest32() (gas: 11148969)
+Logs:
+  SLH-DSA-SHA2-128s reference verifyDigest32: signature bytes: 7856
+  SLH-DSA-SHA2-128s reference verifyDigest32: calldata bytes: 8100
+  SLH-DSA-SHA2-128s reference verifyDigest32: calldata zero bytes: 187
+  SLH-DSA-SHA2-128s reference verifyDigest32: free-memory pointer at bracket start: 24256
+  SLH-DSA-SHA2-128s reference verifyDigest32: execution gas (call, warm): 4696134
+
+[PASS] test_128s_rejection_semantics() (gas: 10991645)
+Logs:
+  128s optimized: accepted (must be 0): 0
+  128s optimized: rejected by returning false: 18
+  128s optimized: rejected by reverting: 0
+
+[PASS] test_bracket_optimized_inframe_highFmp() (gas: 3523940)
+Logs:
+  128s optimized digest32, in-frame bracket, fmp ~1 MB: free-memory pointer at bracket start: 1008256
+  128s optimized digest32, in-frame bracket, fmp ~1 MB: execution gas (in-frame bracket): 692850
+
+[PASS] test_bracket_optimized_inframe_lowFmp() (gas: 1335884)
+Logs:
+  128s optimized digest32, in-frame bracket, low fmp: free-memory pointer at bracket start: 8224
+  128s optimized digest32, in-frame bracket, low fmp: execution gas (in-frame bracket): 662331
+
+[PASS] test_bracket_reference_inframe_highFmp() (gas: 11605654)
+Logs:
+  128s reference digest32, in-frame bracket, fmp ~1 MB: free-memory pointer at bracket start: 1008256
+  128s reference digest32, in-frame bracket, fmp ~1 MB: execution gas (in-frame bracket): 4733685
+
+[PASS] test_bracket_reference_inframe_lowFmp() (gas: 9417410)
+Logs:
+  128s reference digest32, in-frame bracket, low fmp: free-memory pointer at bracket start: 8224
+  128s reference digest32, in-frame bracket, low fmp: execution gas (in-frame bracket): 4703166
+
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 267.45ms (989.44ms CPU time)
+
+Ran 1 test suite in 276.98ms (267.45ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)

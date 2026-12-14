@@ -1,0 +1,15 @@
+vector                      sigB   cdB zero  tokens    exec      std    floor  billed
+python_counter_fedcc3cc     5646  5860  160   22960   81977   194817   250600  FLOOR
+python_key0_0               5646  5860  170   22930   81919   194639   250300  FLOOR
+python_key0_1               5646  5860  170   22930   81867   194587   250300  FLOOR
+python_key1_2               5646  5860  159   22963   81858   194710   250630  FLOOR
+python_key1_3               5646  5860  163   22951   81949   194753   250510  FLOOR
+python_second_counter       5646  5860  163   22951   81982   194786   250510  FLOOR
+python_top_leaf_15aaa       5646  5860  168   22936   81879   194623   250360  FLOOR
+python_top_leaf_20000       5646  5860  159   22963   81962   194814   250630  FLOOR
+python_top_leaf_2a555       5646  5860  166   22942   81845   194613   250420  FLOOR
+python_top_leaf_3ffff       5646  5860  160   22960   81807   194647   250600  FLOOR
+
+mean over 10 vectors: tokens=22948.6 exec=81904.5 std=194698.9 floor=250486.0
+min/max exec: 81807 / 81982
+min/max floor: 250300 / 250630

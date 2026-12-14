@@ -1,0 +1,40 @@
+No files changed, compilation skipped
+
+Ran 3 tests for test/PROFILE_E2E.t.sol:PROFILE_E2ETest
+[PASS] test_profile_00_verify() (gas: 1406981)
+Logs:
+  verify() external-call gas: 1231163
+
+[PASS] test_profile_10_stages() (gas: 2694904)
+Logs:
+  stage pk size check (lazy blob)    : 4784
+  stage unpackH (84B)                : 8147
+  stage unpackZ+norm (2304B)         : 77364
+  stage mu (batched SHAKE, 1 call)   : 48152
+  stage sampleInBall (1 perm)        : 64129
+  stage nttFw(c)  (1 transform)      : 44924
+  stage nttFw(z)  (4 transforms)     : 180745
+  stage matvec 4 rows (+pk row copy) : 223415
+  stage nttInv x4 (reduce folded in) : 214448
+  stage useHint+w1Encode             : 72048
+  stage finalHash (batched, 7 perms) : 294149
+  harness slice copies (see header)  : 1428
+  staged kernel sum                  : 1232305
+  external verify() on same fixture  : 1229368
+  residual NEGATIVE (stagedSum-verify): 2937
+
+[PASS] test_profile_20_ntt_layers() (gas: 426073)
+Logs:
+  nttFwV3 total (shipped, real z)    : 44931
+    fwd pass 1 : 11301
+    fwd pass 2 : 12977
+    fwd pass 3 : 20543
+  nttInvV3 total (shipped)           : 53591
+    inv pass 1 : 20860
+    inv pass 2 : 9948
+    inv pass 3 : 8894
+    inv pass 4 : 13832
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 5.55s (52.18ms CPU time)
+
+Ran 1 test suite in 5.56s (5.55s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

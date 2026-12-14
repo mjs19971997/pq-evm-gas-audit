@@ -1,0 +1,36 @@
+No files changed, compilation skipped
+
+Ran 2 tests for test/falcon_KAT_file.t.sol:FalconKATFileTest
+[FAIL: panic: arithmetic underflow or overflow (0x11)] test_verifyAllKATVectors() (gas: 1847346708)
+Logs:
+  Total test vectors found: 1
+  Testing first 100 vectors
+
+[PASS] test_verifyKATVector0() (gas: 4717919)
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 11.79s (11.82s CPU time)
+
+Ran 2 tests for test/ethfalcon_KAT_file.t.sol:ETHFalconKATFileTest
+[FAIL: not all KAT vectors were parsed: 1 != 100] test_verifyAllKATVectors() (gas: 3009784736)
+Logs:
+  Total test vectors found: 1
+  Testing first 100 vectors
+  PASSED: Test vector 99
+  Passed: 1 / 1
+  Failed: 0 / 1
+
+[PASS] test_verifyKATVector0() (gas: 2365655)
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 19.84s (19.86s CPU time)
+
+Ran 2 test suites in 19.85s (31.63s CPU time): 2 tests passed, 2 failed, 0 skipped (4 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/ethfalcon_KAT_file.t.sol:ETHFalconKATFileTest
+[FAIL: not all KAT vectors were parsed: 1 != 100] test_verifyAllKATVectors() (gas: 3009784736)
+
+Encountered 1 failing test in test/falcon_KAT_file.t.sol:FalconKATFileTest
+[FAIL: panic: arithmetic underflow or overflow (0x11)] test_verifyAllKATVectors() (gas: 1847346708)
+
+Encountered a total of 2 failing tests, 2 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

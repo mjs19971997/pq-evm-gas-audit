@@ -1,0 +1,21 @@
+Collecting polyntt@ git+https://github.com/ZKNoxHQ/NTT.git@3ac5f5dc0b204e91df4f68e347ade2bd4a82bb37#subdirectory=assets/pythonref/
+  Cloning https://github.com/ZKNoxHQ/NTT.git (to revision 3ac5f5dc0b204e91df4f68e347ade2bd4a82bb37) to c:\users\administrator\appdata\local\temp\pip-install-j8razxms\polyntt_f9253c3b33a44d2ca9aa7579e792b950
+  Running command git clone --filter=blob:none --quiet https://github.com/ZKNoxHQ/NTT.git 'C:\Users\Administrator\AppData\Local\Temp\pip-install-j8razxms\polyntt_f9253c3b33a44d2ca9aa7579e792b950'
+  Running command git rev-parse -q --verify 'sha^3ac5f5dc0b204e91df4f68e347ade2bd4a82bb37'
+  Running command git fetch -q https://github.com/ZKNoxHQ/NTT.git 3ac5f5dc0b204e91df4f68e347ade2bd4a82bb37
+  Resolved https://github.com/ZKNoxHQ/NTT.git to commit 3ac5f5dc0b204e91df4f68e347ade2bd4a82bb37
+  Running command git submodule update --init --recursive -q
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: polyntt
+  Building wheel for polyntt (pyproject.toml): started
+  Building wheel for polyntt (pyproject.toml): finished with status 'done'
+  Created wheel for polyntt: filename=polyntt-0.1-py3-none-any.whl size=70233 sha256=ae6755172a327ccdde57fe19e328db0c045aa99430d5cb6bd89324bbc60f04e6
+  Stored in directory: c:\users\administrator\appdata\local\packages\claude_pzs8sxrjxfjjc\localcache\local\pip\cache\wheels\97\49\f7\7e5823d179fb39c5bfa45445babdadd65c85b4e42d3098e9d5
+Successfully built polyntt
+Installing collected packages: polyntt
+Successfully installed polyntt-0.1

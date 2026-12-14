@@ -1,0 +1,54 @@
+Compiling 2 files with Solc 0.8.25
+Solc 0.8.25 finished in 13.20s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+  --> test/Probe7.t.sol:58:9:
+   |
+58 |         uint256[] memory n = _ZKNOX_NTT_Compact(_ZKNOX_NTTFW_vectorized(k));
+   |         ^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> src/ZKNOX_falcon_utils.sol:33:1:
+   |
+33 | uint256 constant n = 512;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+  --> test/Probe7.t.sol:89:9:
+   |
+89 |         uint256[] memory n = _ZKNOX_NTT_Compact(_ZKNOX_NTTFW_vectorized(k));
+   |         ^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> src/ZKNOX_falcon_utils.sol:33:1:
+   |
+33 | uint256 constant n = 512;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/Probe7.t.sol:96:5:
+   |
+96 |     function _runAt(uint256 target) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 2 tests for test/Probe7.t.sol:Probe7
+[PASS] test_H1_attribution_low() (gas: 17299390)
+Logs:
+  H1 LOW baseline
+    fmp at measure: 40100
+      P1 pipeline only (no call)       : 1019696
+      P2 raw staticcall only           : 3690515
+      P3 high-level call (marshal+call): 3699585
+      P4 everything                    : 4724194
+
+[PASS] test_H2_attribution_high() (gas: 46089747)
+Logs:
+  H2 HIGH baseline
+    fmp at measure: 3760100
+      P1 pipeline only (no call)       : 1533284
+      P2 raw staticcall only           : 3690515
+      P3 high-level call (marshal+call): 3734096
+      P4 everything                    : 5241870
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 192.74ms (316.85ms CPU time)
+
+Ran 1 test suite in 201.60ms (192.74ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

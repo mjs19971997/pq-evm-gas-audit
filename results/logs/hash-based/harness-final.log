@@ -1,0 +1,86 @@
+Compiling 2 files with Solc 0.8.39
+Solc 0.8.39 finished in 53.41s
+Compiler run successful!
+
+Ran 12 tests for test/Bench.t.sol:BenchTest
+[PASS] test_leanSphincs() (gas: 1262252)
+Logs:
+  leanSPHINCS: signature bytes: 5646
+  leanSPHINCS: calldata bytes: 5860
+  leanSPHINCS: calldata zero bytes: 170
+  leanSPHINCS: execution gas (call, warm): 81919
+
+[PASS] test_leanSphincsLayered_memory_highwater_40k() (gas: 4878945)
+Logs:
+  leanSPHINCS-layered v0 (mem 40k words): signature bytes: 7740
+  leanSPHINCS-layered v0 (mem 40k words): calldata bytes: 7908
+  leanSPHINCS-layered v0 (mem 40k words): calldata zero bytes: 165
+  leanSPHINCS-layered v0 (mem 40k words): execution gas (call, warm): 82062
+
+[PASS] test_leanSphincsLayered_v0() (gas: 1636725)
+Logs:
+  leanSPHINCS-layered v0: signature bytes: 7740
+  leanSPHINCS-layered v0: calldata bytes: 7908
+  leanSPHINCS-layered v0: calldata zero bytes: 165
+  leanSPHINCS-layered v0: execution gas (call, warm): 82062
+
+[PASS] test_leanSphincsLayered_v1() (gas: 1633094)
+Logs:
+  leanSPHINCS-layered v1: signature bytes: 7740
+  leanSPHINCS-layered v1: calldata bytes: 7908
+  leanSPHINCS-layered v1: calldata zero bytes: 124
+  leanSPHINCS-layered v1: execution gas (call, warm): 81979
+
+[PASS] test_leanSphincsLayered_v2() (gas: 1634086)
+Logs:
+  leanSPHINCS-layered v2: signature bytes: 7740
+  leanSPHINCS-layered v2: calldata bytes: 7908
+  leanSPHINCS-layered v2: calldata zero bytes: 135
+  leanSPHINCS-layered v2: execution gas (call, warm): 81936
+
+[PASS] test_leanSphincsLayered_v3() (gas: 1634378)
+Logs:
+  leanSPHINCS-layered v3: signature bytes: 7740
+  leanSPHINCS-layered v3: calldata bytes: 7908
+  leanSPHINCS-layered v3: calldata zero bytes: 134
+  leanSPHINCS-layered v3: execution gas (call, warm): 82102
+
+[PASS] test_leanSphincsLayered_v4() (gas: 1633194)
+Logs:
+  leanSPHINCS-layered v4: signature bytes: 7740
+  leanSPHINCS-layered v4: calldata bytes: 7908
+  leanSPHINCS-layered v4: calldata zero bytes: 127
+  leanSPHINCS-layered v4: execution gas (call, warm): 81848
+
+[PASS] test_leanSphincsLayered_v5() (gas: 1638339)
+Logs:
+  leanSPHINCS-layered v5: signature bytes: 7740
+  leanSPHINCS-layered v5: calldata bytes: 7908
+  leanSPHINCS-layered v5: calldata zero bytes: 186
+  leanSPHINCS-layered v5: execution gas (call, warm): 81965
+
+[PASS] test_leanSphincs_memory_highwater_40k() (gas: 4505685)
+Logs:
+  leanSPHINCS (mem 40k words): signature bytes: 5646
+  leanSPHINCS (mem 40k words): calldata bytes: 5860
+  leanSPHINCS (mem 40k words): calldata zero bytes: 170
+  leanSPHINCS (mem 40k words): execution gas (call, warm): 81919
+
+[PASS] test_no_storage_in_verify() (gas: 240105)
+[PASS] test_slhDsaSha2_128_24() (gas: 1043721)
+Logs:
+  SLH-DSA-SHA2-128-24: signature bytes: 3856
+  SLH-DSA-SHA2-128-24: calldata bytes: 4036
+  SLH-DSA-SHA2-128-24: calldata zero bytes: 152
+  SLH-DSA-SHA2-128-24: execution gas (call, warm): 139472
+
+[PASS] test_slhDsa_memory_highwater_40k() (gas: 4287378)
+Logs:
+  SLH-DSA-SHA2-128-24 (mem 40k words): signature bytes: 3856
+  SLH-DSA-SHA2-128-24 (mem 40k words): calldata bytes: 4036
+  SLH-DSA-SHA2-128-24 (mem 40k words): calldata zero bytes: 152
+  SLH-DSA-SHA2-128-24 (mem 40k words): execution gas (call, warm): 139472
+
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 31.96ms (105.17ms CPU time)
+
+Ran 1 test suite in 48.70ms (31.96ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)

@@ -1,0 +1,80 @@
+Compiling 1 files with Solc 0.8.39
+Solc 0.8.39 finished in 29.40s
+Compiler run successful!
+
+Ran 12 tests for test/Slhdsa128s.t.sol:Slhdsa128sTest
+[PASS] test_sweep_opt_000k() (gas: 1330914)
+Logs:
+  sweep pad bytes: 0
+    free-memory pointer at bracket start: 8128
+    optimized gas: 656956
+
+[PASS] test_sweep_opt_050k() (gas: 1348602)
+Logs:
+  sweep pad bytes: 50000
+    free-memory pointer at bracket start: 58176
+    optimized gas: 656963
+
+[PASS] test_sweep_opt_100k() (gas: 1375809)
+Logs:
+  sweep pad bytes: 100000
+    free-memory pointer at bracket start: 108160
+    optimized gas: 656968
+
+[PASS] test_sweep_opt_200k() (gas: 1457817)
+Logs:
+  sweep pad bytes: 200000
+    free-memory pointer at bracket start: 208160
+    optimized gas: 656980
+
+[PASS] test_sweep_opt_400k() (gas: 1736494)
+Logs:
+  sweep pad bytes: 400000
+    free-memory pointer at bracket start: 408160
+    optimized gas: 657005
+
+[PASS] test_sweep_opt_633k() (gas: 2252434)
+Logs:
+  sweep pad bytes: 632535
+    free-memory pointer at bracket start: 640704
+    optimized gas: 657033
+
+[PASS] test_sweep_ref_000k() (gas: 9412800)
+Logs:
+  sweep pad bytes: 0
+    free-memory pointer at bracket start: 8128
+    reference gas: 4697765
+
+[PASS] test_sweep_ref_050k() (gas: 9430718)
+Logs:
+  sweep pad bytes: 50000
+    free-memory pointer at bracket start: 58176
+    reference gas: 4697771
+
+[PASS] test_sweep_ref_100k() (gas: 9457255)
+Logs:
+  sweep pad bytes: 100000
+    free-memory pointer at bracket start: 108160
+    reference gas: 4697777
+
+[PASS] test_sweep_ref_200k() (gas: 9539703)
+Logs:
+  sweep pad bytes: 200000
+    free-memory pointer at bracket start: 208160
+    reference gas: 4697789
+
+[PASS] test_sweep_ref_400k() (gas: 9818226)
+Logs:
+  sweep pad bytes: 400000
+    free-memory pointer at bracket start: 408160
+    reference gas: 4697814
+
+[PASS] test_sweep_ref_633k() (gas: 10334364)
+Logs:
+  sweep pad bytes: 632535
+    free-memory pointer at bracket start: 640704
+    reference gas: 4697842
+
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 178.01ms (857.27ms CPU time)
+
+Ran 1 test suite in 187.96ms (178.01ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)

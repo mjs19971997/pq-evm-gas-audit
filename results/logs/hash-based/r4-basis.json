@@ -1,0 +1,56 @@
+[
+ {
+  "scheme": "SLH-DSA-SHA2-128-24",
+  "pk": 32,
+  "sig": 3856,
+  "msg": 32,
+  "raw": 3920,
+  "zero": 43,
+  "tokens": 15551,
+  "floor": 176510,
+  "std": 222676,
+  "exec": 139472,
+  "billed": 222676,
+  "regime": "exec dominates",
+  "notes": {
+   "pk": "16+16 (n=16)",
+   "msg": "32 (full word)"
+  }
+ },
+ {
+  "scheme": "leanSPHINCS 18+5+5",
+  "pk": 36,
+  "sig": 5646,
+  "msg": 36,
+  "raw": 5718,
+  "zero": 35,
+  "tokens": 22767,
+  "floor": 248670,
+  "std": 193987,
+  "exec": 81919,
+  "billed": 248670,
+  "regime": "FLOOR binds",
+  "notes": {
+   "pk": "18+18 (n=18)",
+   "msg": "32+4 (m0||m1)"
+  }
+ },
+ {
+  "scheme": "leanSPHINCS-layered 10+8+8 v0",
+  "pk": 32,
+  "sig": 7740,
+  "msg": 32,
+  "raw": 7804,
+  "zero": 68,
+  "tokens": 31012,
+  "floor": 331120,
+  "std": 227110,
+  "exec": 82062,
+  "billed": 331120,
+  "regime": "FLOOR binds",
+  "notes": {
+   "pk": "16+16 (n=16)",
+   "msg": "32 (full word)"
+  }
+ }
+]

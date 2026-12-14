@@ -1,0 +1,277 @@
+No files changed, compilation skipped
+
+Ran 4 tests for test/KAT_MLDSA44.t.sol:KATMLDSA44Test
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/kat_build.py", "kat_0.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\kat_build.py", line 63, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_kat_shard0() (gas: 5884)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/kat_build.py", "kat_1.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\kat_build.py", line 63, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_kat_shard1() (gas: 6082)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/kat_build.py", "kat_2.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\kat_build.py", line 63, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_kat_shard2() (gas: 6016)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/kat_build.py", "kat_3.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\kat_build.py", line 63, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_kat_shard3() (gas: 5994)
+Suite result: FAILED. 0 passed; 4 failed; 0 skipped; finished in 7.10s (3.82s CPU time)
+
+Ran 8 tests for test/E2E.t.sol:E2ETest
+[PASS] test_e2e_10_seed_vector_accepts_and_gas() (gas: 12023203)
+Logs:
+  E2E gas, ZZZ_E2ERef.verify()     : 1746858
+  E2E gas, MLDSA44Verifier.verify(): 1228811
+
+[PASS] test_e2e_11_nist_kat_vector_accepts() (gas: 11982301)
+[PASS] test_e2e_12_vecgen_seed_vector_accepts() (gas: 11987750)
+[PASS] test_e2e_13_second_key_accepts() (gas: 12014749)
+[PASS] test_e2e_14_mu_batch_boundary_734B_message() (gas: 39570347)
+[PASS] test_e2e_20_negative_mutations() (gas: 19281681)
+[FAIL: vm.ffi: failed to execute command "/bin/cat" "helpers/f1600_170.hex": The system cannot find the path specified. (os error 3)] test_helper_hex_matches_pin() (gas: 4521)
+[PASS] test_prepare_program_builds_accepted_blob() (gas: 5861874)
+Suite result: FAILED. 7 passed; 1 failed; 0 skipped; finished in 13.86s (43.08s CPU time)
+
+Ran 11 tests for test/ACVP_MLDSA44.t.sol:ACVPMLDSA44Test
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_1.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_eip3541_pk_prefix() (gas: 5331)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_0.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard0() (gas: 6337)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_1.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard1() (gas: 6092)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_2.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard2() (gas: 6158)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_3.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard3() (gas: 6373)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_4.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard4() (gas: 6114)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_5.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard5() (gas: 5938)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "at_0.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_tr1_shard0() (gas: 6094)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "at_1.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_tr1_shard1() (gas: 6248)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "at_2.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_tr1_shard2() (gas: 6380)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "at_3.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_tr1_shard3() (gas: 6226)
+Suite result: FAILED. 0 passed; 11 failed; 0 skipped; finished in 13.86s (9.42s CPU time)
+
+Ran 3 test suites in 13.87s (34.82s CPU time): 7 tests passed, 16 failed, 0 skipped (23 total tests)
+
+Failing tests:
+Encountered 11 failing tests in test/ACVP_MLDSA44.t.sol:ACVPMLDSA44Test
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_1.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_eip3541_pk_prefix() (gas: 5331)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_0.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard0() (gas: 6337)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_1.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard1() (gas: 6092)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_2.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard2() (gas: 6158)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_3.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard3() (gas: 6373)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_4.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard4() (gas: 6114)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "ah_5.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_shard5() (gas: 5938)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "at_0.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_tr1_shard0() (gas: 6094)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "at_1.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_tr1_shard1() (gas: 6248)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "at_2.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_tr1_shard2() (gas: 6380)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/acvp_build.py", "at_3.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\acvp_build.py", line 79, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_acvp_tr1_shard3() (gas: 6226)
+
+Encountered 1 failing test in test/E2E.t.sol:E2ETest
+[FAIL: vm.ffi: failed to execute command "/bin/cat" "helpers/f1600_170.hex": The system cannot find the path specified. (os error 3)] test_helper_hex_matches_pin() (gas: 4521)
+
+Encountered 4 failing tests in test/KAT_MLDSA44.t.sol:KATMLDSA44Test
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/kat_build.py", "kat_0.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\kat_build.py", line 63, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_kat_shard0() (gas: 5884)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/kat_build.py", "kat_1.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\kat_build.py", line 63, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_kat_shard1() (gas: 6082)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/kat_build.py", "kat_2.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\kat_build.py", line 63, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_kat_shard2() (gas: 6016)
+[FAIL: vm.ffi: ffi command ["pythonref/myenv/bin/python", "tools/fixtures/kat_build.py", "kat_3.hex"] exited with code 1. stderr: Traceback (most recent call last):
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\kat_build.py", line 63, in <module>
+    import fx_common as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Dao\pq-gas-bench\repos\fireblocks-mldsa\tools\fixtures\fx_common.py", line 18, in <module>
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+] test_kat_shard3() (gas: 5994)
+
+Encountered a total of 16 failing tests, 7 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 16 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

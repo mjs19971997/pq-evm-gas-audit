@@ -1,0 +1,17 @@
+Compiling 11 files with Solc 0.8.39
+Solc 0.8.39 finished in 12.91s
+Compiler run successful!
+
+Ran 2 tests for test/Slh24Vector2.t.sol:Slh24Vector2Test
+[PASS] test_slh24_two_vectors_are_distinct_and_bound() (gas: 290175)
+[PASS] test_slh24_vector2_kat_counter0() (gas: 1040221)
+Logs:
+  SLH-DSA-SHA2-128-24 vector 2 (kat-counter0): signature bytes: 3856
+  SLH-DSA-SHA2-128-24 vector 2 (kat-counter0): calldata bytes: 4036
+  SLH-DSA-SHA2-128-24 vector 2 (kat-counter0): calldata zero bytes: 121
+  SLH-DSA-SHA2-128-24 vector 2 (kat-counter0): free-memory pointer at bracket start: 12128
+  SLH-DSA-SHA2-128-24 vector 2 (kat-counter0): execution gas (call, warm): 137402
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 19.45ms (22.70ms CPU time)
+
+Ran 1 test suite in 57.10ms (19.45ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

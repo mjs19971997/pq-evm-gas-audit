@@ -1,0 +1,28 @@
+=== Falcon-512, RAISE-FMP sweep ===
+ fmp bytes  A call-only   B in-frame    B rise  B rise %
+     77096      3690515      4719259         0     0.00%
+    292680      3690515      4751031     31772     0.67%
+    548680      3690515      4788750     69491     1.47%
+   1316680      3690515      4901906    182647     3.87%
+   2536680      3690515      5081659    362400     7.68%
+   3796680      3690515      5267306    548047    11.61%
+
+A spread across all 6 points: 0
+
+=== BALLOON (high-water raised, fmp low) ===
+1.28MB: 4706841  3.76MB: 4706841  spread: 0
+vs RAISE-FMP at 40KB: 4719259 -> balloon is -12418 gas different
+
+=== attribution at 3.76MB (Probe7) ===
+  P1 caller pipeline only, no call       1019696 ->   1533284  rise  +513588   +50.37%
+  P2 raw staticcall only                 3690515 ->   3690515  rise       +0    +0.00%
+  P3 high-level call (marshal+call)      3699585 ->   3734096  rise   +34511    +0.93%
+  P4 everything                          4724194 ->   5241870  rise  +517676   +10.96%
+  check: rise(P1)+rise(P3) = 548099 vs rise(P4) = 517676
+
+=== ML-DSA-44 (Probe8) ===
+  A raw staticcall     1225581 -> 1225581  rise      +0  +0.00%
+  B high-level call    1231529 -> 1270128  rise  +38599  +3.13%
+
+=== original Probe4 span, for comparison ===
+  E1 4713598 -> E3 5267428 = +553830 = 11.75%

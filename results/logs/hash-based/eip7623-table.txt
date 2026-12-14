@@ -1,0 +1,21 @@
+scheme                                        sigB   cdB  tokens      exec       std    floor    billed  x_exec
+Falcon-512 NIST-compliant (sibling probe)      666  1888    6760   4713576   4761616    88600  standard    1.01
+Falcon-512 EVM-friendly (sibling probe)        666  1888    6760   1419904   1467944    88600  standard    1.03
+SLH-DSA-SHA2-128-24 (this probe)              3856  4036   15688    139472    223224   177880  standard    1.60
+leanSPHINCS (this probe)                      5646  5860   22930     81919    194639   250300     FLOOR    3.06
+
+Floor-regime test: the floor binds iff exec < 6*tokens
+  Falcon-512 NIST-compliant (sibling probe)    6*tokens=    40560  exec=  4713576  exec exceeds floor by 4673016
+  Falcon-512 EVM-friendly (sibling probe)      6*tokens=    40560  exec=  1419904  exec exceeds floor by 1379344
+  SLH-DSA-SHA2-128-24 (this probe)             6*tokens=    94128  exec=   139472  exec exceeds floor by 45344
+  leanSPHINCS (this probe)                     6*tokens=   137580  exec=    81919  floor binds, free exec headroom = 55661
+
+Block gas limit assumed: 45,000,000
+  Falcon-512 NIST-compliant (sibling probe)    billed= 4,761,616  = 10.581% of block  ->     9 per block
+  Falcon-512 EVM-friendly (sibling probe)      billed= 1,467,944  =  3.262% of block  ->    30 per block
+  SLH-DSA-SHA2-128-24 (this probe)             billed=   223,224  =  0.496% of block  ->   201 per block
+  leanSPHINCS (this probe)                     billed=   250,300  =  0.556% of block  ->   179 per block
+
+EIP-8052 Falcon precompile quote = 3,000 gas execution
+  Falcon wire calldata floor = 88,600 = 29.5x the quoted 3,000
+  leanSPHINCS wire calldata floor = 250,300 = 83.4x that same quote

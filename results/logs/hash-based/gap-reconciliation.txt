@@ -1,0 +1,9 @@
+vector 1 (pinned KAT): tokens=15,688 exec=139,472 std=223,224 floor=177,880 billed=223,224 (standard)
+vector 2 (kat-counter0): tokens=15,781 exec=137,402 std=221,526 floor=178,810 billed=221,526 (standard)
+
+128-24 two-vector spread: 2070 gas = 1.51%
+
+BANDS (optimizer 200, in-frame bracket):
+  reference: hoisted 4,697,765  <  upstream 4,700,085  <  not-hoisted 4,703,166   band width 5,401
+  optimized: hoisted   656,956  <  upstream   659,254  <  not-hoisted   662,331   band width 5,375
+  upstream sits 2,320 above the lower bound (reference), 2,298 (optimized)

@@ -1,0 +1,217 @@
+Compiling 3 files with Solc 0.8.25
+Solc 0.8.25 finished in 19.08s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/falcon_KAT_file.t.sol:17:5:
+   |
+17 |     function test_verifyAllKATVectors() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/falcon_KAT_file.t.sol:62:5:
+   |
+62 |     function test_verifyKATVector0() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/BoundaryHarness.t.sol:72:5:
+   |
+72 |     function test_B1_NIST_expandedKey_warm() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/BoundaryHarness.t.sol:105:5:
+    |
+105 |     function test_B3_NIST_keyExpansionInside() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/BoundaryHarness.t.sol:122:5:
+    |
+122 |     function test_B4_NIST_fullWireFormat() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/BoundaryHarness.t.sol:144:5:
+    |
+144 |     function test_B5_ETHFALCON_expandedKey_warm() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 8 tests for test/BoundaryHarness.t.sol:BoundaryHarness
+[PASS] test_B1_NIST_expandedKey_warm() (gas: 1157567158)
+Logs:
+  ---------------------------------------------
+  B1 NIST Falcon-512 | key expansion OUTSIDE | decompression OUTSIDE | WARM
+    exec_gas (gasleft delta, no calldata, no base): 3699085
+    calldata_bytes: 2432
+    calldata_tokens (EIP-7623): 8114
+    tx_total_standard = 21000 + 4*tokens + exec: 3752541
+    tx_total_floor    = 21000 + 10*tokens      : 102140
+    billed = max(standard, floor): 3752541
+
+[PASS] test_B2_NIST_expandedKey_cold() (gas: 1157570156)
+Logs:
+  ---------------------------------------------
+  B2 NIST Falcon-512 | key expansion OUTSIDE | decompression OUTSIDE | COLD
+    exec_gas (gasleft delta, no calldata, no base): 3697085
+    calldata_bytes: 2432
+    calldata_tokens (EIP-7623): 8114
+    tx_total_standard = 21000 + 4*tokens + exec: 3750541
+    tx_total_floor    = 21000 + 10*tokens      : 102140
+    billed = max(standard, floor): 3750541
+
+[FAIL: assertion failed] test_B3_NIST_keyExpansionInside() (gas: 1157600143)
+[PASS] test_B4_NIST_fullWireFormat() (gas: 1158982042)
+Logs:
+  ---------------------------------------------
+  B4 NIST Falcon-512 | key expansion INSIDE | decompression INSIDE | WARM
+    exec_gas (gasleft delta, no calldata, no base): 5239834
+    calldata_bytes: 1888
+    calldata_tokens (EIP-7623): 6760
+    tx_total_standard = 21000 + 4*tokens + exec: 5287874
+    tx_total_floor    = 21000 + 10*tokens      : 88600
+    billed = max(standard, floor): 5287874
+
+[PASS] test_B5_ETHFALCON_expandedKey_warm() (gas: 2356046993)
+Logs:
+  ---------------------------------------------
+  B5 ETHFALCON-512 (EVM-friendly) | key expansion OUTSIDE | decompression OUTSIDE | WARM
+    exec_gas (gasleft delta, no calldata, no base): 1346813
+    calldata_bytes: 2432
+    calldata_tokens (EIP-7623): 8150
+    tx_total_standard = 21000 + 4*tokens + exec: 1400413
+    tx_total_floor    = 21000 + 10*tokens      : 102500
+    billed = max(standard, floor): 1400413
+
+[PASS] test_B6_precompilePriceVsCalldataFloor() (gas: 1148510349)
+Logs:
+  =============================================
+  B6 Hypothetical Falcon precompile, wire-format calldata
+    quoted precompile exec price (EIP-8052 draft): 3000
+    calldata_bytes: 1888
+    calldata_tokens: 6760
+    tx_total_standard = 21000 + 4*tokens + 3000: 51040
+    tx_total_floor    = 21000 + 10*tokens      : 88600
+    billed: 88600
+    ratio billed/quoted (x1000): 29533
+
+[PASS] test_verifyAllKATVectors() (gas: 3894894726)
+Logs:
+  Total test vectors found: 102
+  Testing first 100 vectors
+  PASSED: Test vector 0
+  PASSED: Test vector 1
+  PASSED: Test vector 2
+  PASSED: Test vector 3
+  PASSED: Test vector 4
+  PASSED: Test vector 5
+  PASSED: Test vector 6
+  PASSED: Test vector 7
+  PASSED: Test vector 8
+  PASSED: Test vector 9
+  PASSED: Test vector 10
+  PASSED: Test vector 11
+  PASSED: Test vector 12
+  PASSED: Test vector 13
+  PASSED: Test vector 14
+  PASSED: Test vector 15
+  PASSED: Test vector 16
+  PASSED: Test vector 17
+  PASSED: Test vector 18
+  PASSED: Test vector 19
+  PASSED: Test vector 20
+  PASSED: Test vector 21
+  PASSED: Test vector 22
+  PASSED: Test vector 23
+  PASSED: Test vector 24
+  PASSED: Test vector 25
+  PASSED: Test vector 26
+  PASSED: Test vector 27
+  PASSED: Test vector 28
+  PASSED: Test vector 29
+  PASSED: Test vector 30
+  PASSED: Test vector 31
+  PASSED: Test vector 32
+  PASSED: Test vector 33
+  PASSED: Test vector 34
+  PASSED: Test vector 35
+  PASSED: Test vector 36
+  PASSED: Test vector 37
+  PASSED: Test vector 38
+  PASSED: Test vector 39
+  PASSED: Test vector 40
+  PASSED: Test vector 41
+  PASSED: Test vector 42
+  PASSED: Test vector 43
+  PASSED: Test vector 44
+  PASSED: Test vector 45
+  PASSED: Test vector 46
+  PASSED: Test vector 47
+  PASSED: Test vector 48
+  PASSED: Test vector 49
+  PASSED: Test vector 50
+  PASSED: Test vector 51
+  PASSED: Test vector 52
+  PASSED: Test vector 53
+  PASSED: Test vector 54
+  PASSED: Test vector 55
+  PASSED: Test vector 56
+  PASSED: Test vector 57
+  PASSED: Test vector 58
+  PASSED: Test vector 59
+  PASSED: Test vector 60
+  PASSED: Test vector 61
+  PASSED: Test vector 62
+  PASSED: Test vector 63
+  PASSED: Test vector 64
+  PASSED: Test vector 65
+  PASSED: Test vector 66
+  PASSED: Test vector 67
+  PASSED: Test vector 68
+  PASSED: Test vector 69
+  PASSED: Test vector 70
+  PASSED: Test vector 71
+  PASSED: Test vector 72
+  PASSED: Test vector 73
+  PASSED: Test vector 74
+  PASSED: Test vector 75
+  PASSED: Test vector 76
+  PASSED: Test vector 77
+  PASSED: Test vector 78
+  PASSED: Test vector 79
+  PASSED: Test vector 80
+  PASSED: Test vector 81
+  PASSED: Test vector 82
+  PASSED: Test vector 83
+  PASSED: Test vector 84
+  PASSED: Test vector 85
+  PASSED: Test vector 86
+  PASSED: Test vector 87
+  PASSED: Test vector 88
+  PASSED: Test vector 89
+  PASSED: Test vector 90
+  PASSED: Test vector 91
+  PASSED: Test vector 92
+  PASSED: Test vector 93
+  PASSED: Test vector 94
+  PASSED: Test vector 95
+  PASSED: Test vector 96
+  PASSED: Test vector 97
+  PASSED: Test vector 98
+  PASSED: Test vector 99
+  Passed: 100 / 100
+
+[PASS] test_verifyKATVector0() (gas: 4717968)
+Suite result: FAILED. 7 passed; 1 failed; 0 skipped; finished in 22.89s (80.26s CPU time)
+
+Ran 1 test suite in 22.90s (22.89s CPU time): 7 tests passed, 1 failed, 0 skipped (8 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/BoundaryHarness.t.sol:BoundaryHarness
+[FAIL: assertion failed] test_B3_NIST_keyExpansionInside() (gas: 1157600143)
+
+Encountered a total of 1 failing tests, 7 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

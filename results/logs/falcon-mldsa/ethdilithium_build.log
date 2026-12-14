@@ -1,0 +1,188 @@
+Compiling 58 files with Solc 0.8.30
+Solc 0.8.30 finished in 422.11s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+ --> test/dilithium_internal.sol:8:5:
+  |
+8 |     function expose_verify_internal(PubKey memory pk, bytes memory m_prime, Signature memory signature)
+  |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+ --> test/ethdilithium_internal.sol:8:5:
+  |
+8 |     function expose_verify_internal(PubKey memory pk, bytes memory m_prime, Signature memory signature)
+  |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+ --> test/shake.t.sol:9:5:
+  |
+9 |     function test_shake_F1600Zero() public view {
+  |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2072): Unused local variable.
+  --> test/benchmarks.t.sol:23:9:
+   |
+23 |         uint256[] memory c = sampleInBallNist(cTilde, TAU, q);
+   |         ^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/benchmarks.t.sol:30:9:
+   |
+30 |         uint256[] memory c = sampleInBallKeccakPrng(cTilde, TAU, q);
+   |         ^^^^^^^^^^^^^^^^^^
+
+warning[encode-packed-collision]: `abi.encodePacked()` called with multiple dynamic type arguments; hash collisions possible
+   ╭▸ src/ZKNOX_dilithium.sol:55:31
+   │
+55 │         bytes memory mPrime = abi.encodePacked(bytes1(0), bytes1(uint8(ctx.length)), ctx, m);
+   │                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/encode-packed-collision
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/ZKNOX_dilithium.sol:55:66
+   │
+55 │         bytes memory mPrime = abi.encodePacked(bytes1(0), bytes1(uint8(ctx.length)), ctx, m);
+   │                                                                  ━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint8' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/ZKNOX_dilithium.sol:175:29
+    │
+175 │         bytes32 finalHash = bytes32(shakeDigest(sctx2, 32));
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'bytes32' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/ZKNOX_dilithium.sol:177:29
+    │
+177 │         return finalHash == bytes32(signature.cTilde);
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'bytes32' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/ZKNOX_dilithium_utils.sol:66:5
+   │
+66 │     require(coeffBits > 0 && coeffBits <= 256, "invalid coeffBits");
+   │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/ZKNOX_dilithium_utils.sol:168:5
+    │
+168 │     require(a.length == 32, "Input array must have exactly 32 elements");
+    │     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[encode-packed-collision]: `abi.encodePacked()` called with multiple dynamic type arguments; hash collisions possible
+   ╭▸ src/ZKNOX_ethdilithium.sol:65:31
+   │
+65 │         bytes memory mPrime = abi.encodePacked(bytes1(0), bytes1(uint8(ctx.length)), ctx, m);
+   │                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/encode-packed-collision
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/ZKNOX_ethdilithium.sol:65:66
+   │
+65 │         bytes memory mPrime = abi.encodePacked(bytes1(0), bytes1(uint8(ctx.length)), ctx, m);
+   │                                                                  ━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint8' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[encode-packed-collision]: `abi.encodePacked()` called with multiple dynamic type arguments; hash collisions possible
+    ╭▸ src/ZKNOX_ethdilithium.sol:174:43
+    │
+174 │         KeccakPrng memory prng = initPrng(abi.encodePacked(pk.tr, mPrime));
+    │                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/encode-packed-collision
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/ZKNOX_ethdilithium.sol:187:29
+    │
+187 │         return finalHash == bytes32(signature.cTilde);
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'bytes32' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[uninitialized-local]: local variable is read before being initialized
+   ╭▸ src/ZKNOX_SampleInBall.sol:35:18
+   │
+35 │         c[i] = c[j];
+   │                  ━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+   ╭▸ src/ZKNOX_SampleInBall.sol:70:18
+   │
+70 │         c[i] = c[j];
+   │                  ━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/ZKNOX_shake.sol:42:12
+   │
+42 │     return (uint64)((x << s) ^ (x >> (64 - s)));
+   │            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/ZKNOX_shake4x.sol:41:18
+   │
+41 │         out[w] = uint64((packed[w] >> shift) & _LANE_MASK);
+   │                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+EXIT=0

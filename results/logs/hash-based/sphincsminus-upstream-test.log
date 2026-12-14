@@ -1,0 +1,2 @@
+Error: failed to extract foundry config:
+foundry config error: Invalid version format '0.7.6' in compilation_restrictions. Bare version numbers are ambiguous and default to caret requirements (e.g. '^0.7.6'). Use an explicit constraint such as '=0.7.6' for an exact version or '>=0.7.6' for a minimum version. for setting `compilation_restrictions.0.version`

@@ -1,0 +1,39 @@
+Compiling 2 files with Solc 0.8.25
+Solc 0.8.25 finished in 12.88s
+Compiler run successful!
+
+Ran 3 tests for test/Probe5.t.sol:Probe5
+[FAIL: panic: arithmetic underflow or overflow (0x11)] test_F1_coldThenWarm() (gas: 14165778)
+Logs:
+  F1 call #1 (verifier account COLD): 4713582
+  F1 call #2 (WARM)                 : 4718323
+  F1 call #3 (WARM)                 : 4723319
+
+[PASS] test_F2_fullTransactionCost() (gas: 9853314)
+Logs:
+  F2 wire-format calldata bytes : 1860
+  F2 calldata tokens (EIP-7623) : 6645
+  F2 exec_gas COLD              : 4713582
+  F2 exec_gas WARM              : 4718323
+  F2 tx standard (21000+4t+exec): 4761162
+  F2 tx floor    (21000+10t)    : 87450
+  F2 BILLED (max)               : 4761162
+  F2 calldata share of billed, % : 0
+
+[PASS] test_F3_storageAccesses() (gas: 4728932)
+Logs:
+  F3 storage slots read by verify() : 0
+  F3 storage slots written          : 0
+
+Suite result: FAILED. 2 passed; 1 failed; 0 skipped; finished in 113.57ms (197.82ms CPU time)
+
+Ran 1 test suite in 119.80ms (113.57ms CPU time): 2 tests passed, 1 failed, 0 skipped (3 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Probe5.t.sol:Probe5
+[FAIL: panic: arithmetic underflow or overflow (0x11)] test_F1_coldThenWarm() (gas: 14165778)
+
+Encountered a total of 1 failing tests, 2 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

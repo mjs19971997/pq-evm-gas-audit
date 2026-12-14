@@ -1,0 +1,62 @@
+No files changed, compilation skipped
+
+Ran 8 tests for test/Probe6.t.sol:Probe6
+[PASS] test_G1_sweep_raiseFmp_40KB() (gas: 13139321)
+Logs:
+    target_bytes: 40000 | RAISE-FMP
+      free memory pointer: 77096
+      A call-only gas: 3690515
+      B in-frame  gas: 4719259
+
+[PASS] test_G2_sweep_raiseFmp_256KB() (gas: 13334701)
+Logs:
+    target_bytes: 256000 | RAISE-FMP
+      free memory pointer: 292680
+      A call-only gas: 3690515
+      B in-frame  gas: 4751031
+
+[PASS] test_G3_sweep_raiseFmp_512KB() (gas: 13796806)
+Logs:
+    target_bytes: 512000 | RAISE-FMP
+      free memory pointer: 548680
+      A call-only gas: 3690515
+      B in-frame  gas: 4788750
+
+[PASS] test_G4_sweep_raiseFmp_1280KB() (gas: 16682697)
+Logs:
+    target_bytes: 1280000 | RAISE-FMP
+      free memory pointer: 1316680
+      A call-only gas: 3690515
+      B in-frame  gas: 4901906
+
+[PASS] test_G5_sweep_raiseFmp_2500KB() (gas: 25893603)
+Logs:
+    target_bytes: 2500000 | RAISE-FMP
+      free memory pointer: 2536680
+      A call-only gas: 3690515
+      B in-frame  gas: 5081659
+
+[PASS] test_G6_sweep_raiseFmp_3760KB() (gas: 41366407)
+Logs:
+    target_bytes: 3760000 | RAISE-FMP
+      free memory pointer: 3796680
+      A call-only gas: 3690515
+      B in-frame  gas: 5267306
+
+[PASS] test_G7_sweep_balloon_1280KB() (gas: 16365128)
+Logs:
+    target_bytes: 1280000 | BALLOON (fmp low)
+      free memory pointer: 77096
+      A call-only gas: 3690515
+      B in-frame  gas: 4706841
+
+[PASS] test_G8_sweep_balloon_3760KB() (gas: 40438286)
+Logs:
+    target_bytes: 3760000 | BALLOON (fmp low)
+      free memory pointer: 77096
+      A call-only gas: 3690515
+      B in-frame  gas: 4706841
+
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 136.94ms (750.17ms CPU time)
+
+Ran 1 test suite in 253.96ms (136.94ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)

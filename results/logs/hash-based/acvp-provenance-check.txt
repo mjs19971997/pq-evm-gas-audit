@@ -1,0 +1,10 @@
+groups matched (tgId, paramSet, interface, preHash):
+    (19, 'SLH-DSA-SHA2-128s', 'external', 'pure')
+    (20, 'SLH-DSA-SHA2-128s', 'external', 'preHash')
+    (31, 'SLH-DSA-SHA2-128s', 'internal', None)
+
+byte-for-byte field comparison vs usnistgov/ACVP-Server prompt.json:
+  fields compared = 154
+  identical       = 154
+  mismatched      = 0
+  tcIds compared  = 42

@@ -1,0 +1,40 @@
+Compiling 38 files with Solc 0.8.30
+Solc 0.8.30 finished in 149.31s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+ --> test/ethdilithium_internal.sol:8:5:
+  |
+8 |     function expose_verify_internal(PubKey memory pk, bytes memory m_prime, Signature memory signature)
+  |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+ --> test/dilithium_internal.sol:8:5:
+  |
+8 |     function expose_verify_internal(PubKey memory pk, bytes memory m_prime, Signature memory signature)
+  |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 1 test for test/ethdilithiumKAT.t.sol:ETHDilithiumTest
+[PASS] testVerify() (gas: 9901826)
+Logs:
+  Gas used: 4839820
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 34.65ms (29.77ms CPU time)
+
+Ran 1 test for test/dilithiumKATS.t.sol:KATDilithiumTest
+[PASS] testVerify() (gas: 13196236)
+Logs:
+  Gas used: 8134530
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 38.69ms (34.27ms CPU time)
+
+Ran 2 tests for test/dilithium44_vectors.t.sol:Dilithium44VectorsTest
+[PASS] testInterfaceSelector() (gas: 67636885)
+[PASS] testJsKeyHelperVectors() (gas: 385111379)
+Logs:
+  vectors: 24 valid: 9
+  rejected as expected: 15
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.63s (2.77s CPU time)
+
+Ran 3 test suites in 2.63s (2.70s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

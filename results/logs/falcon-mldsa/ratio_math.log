@@ -1,0 +1,23 @@
+=== the published ratio ===
+  cited: 8,090,000 / 1,230,000 = 6.58x
+
+=== measured, compliant vs compliant (both FIPS 204 ML-DSA-44) ===
+  ZKNOX_dilithium (SHAKE)      : 8,129,744
+  Fireblocks MLDSA44Verifier   : 1,225,581
+  measured ratio               : 6.63x
+  cited ratio                  : 6.58x
+  difference                   : 0.056x
+
+=== numerator check ===
+  measured 8,129,744 vs cited 8,090,000 -> +0.49%
+=== denominator check (Addendum A) ===
+  measured 1,225,581 vs cited 1,230,000 -> -0.36%
+
+=== if one compares against ZKNox's FASTEST variant instead ===
+  ZKNOX_ethdilithium (keccak PRNG, NOT FIPS 204): 4,834,723
+  ratio vs Fireblocks          : 3.94x
+  (but this compares a compliant verifier against a non-compliant one)
+
+=== bracket sensitivity (immune vs repo high-level) ===
+  ZKNOX_dilithium      immune 8,129,744  high-level 8,132,405  delta +2,661 (+0.033%)
+  ZKNOX_ethdilithium   immune 4,834,723  high-level 4,837,707  delta +2,984 (+0.062%)

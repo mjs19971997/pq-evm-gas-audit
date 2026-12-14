@@ -1,0 +1,54 @@
+R4 basis: raw pk||sig||msg, no ABI framing, no selector, no offset/length words
+Zero bytes counted from the concatenated raw bytes.
+
+scheme                           pk    sig  msg   raw B  zero   tokens     floor      exec     6*tok  regime
+SLH-DSA-SHA2-128-24              32   3856   32    3920    43    15551    176510    139472     93306  exec dominates
+leanSPHINCS 18+5+5               36   5646   36    5718    35    22767    248670     81919    136602  FLOOR binds
+leanSPHINCS-layered 10+8+8 v0    32   7740   32    7804    68    31012    331120     82062    186072  FLOOR binds
+
+per-component zero-byte breakdown (sanity):
+  SLH-DSA-SHA2-128-24            pk   1 + sig   14 + msg  28 =   43
+  leanSPHINCS 18+5+5             pk   0 + sig   35 + msg   0 =   35
+  leanSPHINCS-layered 10+8+8 v0  pk   0 + sig   36 + msg  32 =   68
+
+ABI basis (already in the report) vs R4, same schemes:
+  SLH-DSA-SHA2-128-24            ABI  4036 B -> floor  177,880   R4  3920 B -> floor  176,510   delta   -1,370 ( -0.77%)
+  leanSPHINCS 18+5+5             ABI  5860 B -> floor  250,300   R4  5718 B -> floor  248,670   delta   -1,630 ( -0.65%)
+  leanSPHINCS-layered 10+8+8 v0  ABI  7908 B -> floor  332,370   R4  7804 B -> floor  331,120   delta   -1,250 ( -0.38%)
+
+wrote logs/r4-basis.json
+
+=== arithmetic check on the sibling session's stated R4 rows (their bytes, not re-measured here) ===
+  Falcon-512   tokens   6334 (stated 6334) OK | floor  84,340 (stated 84,340) OK | ratio 28.11x (stated 28.1x)
+  ML-DSA-44    tokens  14972 (stated 14972) OK | floor 170,720 (stated 170,720) OK | ratio 26.24x (stated 26.2x)
+
+=== cross-scheme reference ratio vs EIP-8052's 3,000 (NOT a like-for-like: no SLH-DSA precompile EIP exists) ===
+  SLH-DSA-SHA2-128-24            ABI   59.3x   R4   58.8x
+  leanSPHINCS 18+5+5             ABI   83.4x   R4   82.9x
+  leanSPHINCS-layered 10+8+8 v0  ABI  110.8x   R4  110.4x
+
+=== how much the inclusion rule moves the floor, by signature size ===
+
+=== how much the inclusion rule moves the floor, by signature size ===
+  scheme                           ABI B    R4 B  byte diff  floor diff
+  Falcon-512 (sibling)              1888    1588       -300      -4.81%
+  SLH-DSA-SHA2-128-24               4036    3920       -116      -0.77%
+  leanSPHINCS 18+5+5                5860    5718       -142      -0.65%
+  leanSPHINCS-layered 10+8+8 v0     7908    7804       -104      -0.38%
+
+=== regime check under R4 (floor binds iff exec < 6*tokens) ===
+  SLH-DSA-SHA2-128-24            6*tokens    93,306  exec   139,472  execution exceeds the threshold by 46,166
+  leanSPHINCS 18+5+5             6*tokens   136,602  exec    81,919  FLOOR BINDS, free execution headroom 54,683
+  leanSPHINCS-layered 10+8+8 v0  6*tokens   186,072  exec    82,062  FLOOR BINDS, free execution headroom 104,010
+
+=== billed transaction cost, R4 basis ===
+  SLH-DSA-SHA2-128-24            std   222,676  floor   176,510  billed   222,676 (exec dominates)
+  leanSPHINCS 18+5+5             std   193,987  floor   248,670  billed   248,670 (FLOOR binds)
+  leanSPHINCS-layered 10+8+8 v0  std   227,110  floor   331,120  billed   331,120 (FLOOR binds)
+
+=== R4 for full FIPS 205 SLH-DSA-SHA2-128s (this study's own vectors) ===
+case                                        pk    sig   msg   raw B  zero   tokens     floor      exec     6*tok  regime
+128s verifyInternal ACVP tcId 427           32   7856   253    8141    25    32489    345890    608287    194934  exec dominates
+                                            billed 759,243   zeros: pk 1 + sig 23 + msg 1   [no context]
+128s verifyDigest32 (32-byte digest)        32   7856    32    7920    36    31572    336720    643284    189432  exec dominates
+                                            billed 790,572   zeros: pk 0 + sig 36 + msg 0   [ctx 20 B excluded from R4]

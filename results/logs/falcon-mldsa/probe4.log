@@ -1,0 +1,38 @@
+Compiling 3 files with Solc 0.8.25
+Solc 0.8.25 finished in 15.88s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/falcon_KAT_file.t.sol:17:5:
+   |
+17 |     function test_verifyAllKATVectors() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/falcon_KAT_file.t.sol:62:5:
+   |
+62 |     function test_verifyKATVector0() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 3 tests for test/Probe4.t.sol:Probe4
+[PASS] test_E1_inlineLiteral() (gas: 4720628)
+Logs:
+  E1 inline literal, mem high-water low  : 4713598
+     free memory pointer at end (bytes)  : 38404
+
+[PASS] test_E2_afterFileRead() (gas: 17515822)
+Logs:
+     KAT file bytes read into memory     : 1250115
+     free memory pointer before measure   : 2502596
+  E2 same region after file read         : 5082087
+     free memory pointer at end (bytes)  : 2539372
+
+[PASS] test_E3_afterFileReadAndSplit() (gas: 1144499216)
+Logs:
+     substrings allocated                : 102
+     free memory pointer before measure   : 3760516
+  E3 same region after read+split        : 5267428
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 6.63s (6.69s CPU time)
+
+Ran 1 test suite in 6.63s (6.63s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

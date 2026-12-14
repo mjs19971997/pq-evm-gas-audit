@@ -1,0 +1,51 @@
+Compiling 4 files with Solc 0.8.39
+Solc 0.8.39 finished in 18.61s
+Compiler run successful!
+
+Ran 7 tests for test/Bench.t.sol:BenchTest
+[PASS] test_leanSphincs() (gas: 1262142)
+Logs:
+  leanSPHINCS: signature bytes: 5646
+  leanSPHINCS: calldata bytes: 5860
+  leanSPHINCS: calldata zero bytes: 170
+  leanSPHINCS: execution gas (call, warm): 81919
+
+[PASS] test_leanSphincsLayered() (gas: 1636725)
+Logs:
+  leanSPHINCS-layered-10+8+8: signature bytes: 7740
+  leanSPHINCS-layered-10+8+8: calldata bytes: 7908
+  leanSPHINCS-layered-10+8+8: calldata zero bytes: 165
+  leanSPHINCS-layered-10+8+8: execution gas (call, warm): 82062
+
+[PASS] test_leanSphincsLayered_memory_highwater_40k() (gas: 4878564)
+Logs:
+  leanSPHINCS-layered (mem 40k words): signature bytes: 7740
+  leanSPHINCS-layered (mem 40k words): calldata bytes: 7908
+  leanSPHINCS-layered (mem 40k words): calldata zero bytes: 165
+  leanSPHINCS-layered (mem 40k words): execution gas (call, warm): 82062
+
+[PASS] test_leanSphincs_memory_highwater_40k() (gas: 4505685)
+Logs:
+  leanSPHINCS (mem 40k words): signature bytes: 5646
+  leanSPHINCS (mem 40k words): calldata bytes: 5860
+  leanSPHINCS (mem 40k words): calldata zero bytes: 170
+  leanSPHINCS (mem 40k words): execution gas (call, warm): 81919
+
+[PASS] test_no_storage_in_verify() (gas: 240017)
+[PASS] test_slhDsaSha2_128_24() (gas: 1043655)
+Logs:
+  SLH-DSA-SHA2-128-24: signature bytes: 3856
+  SLH-DSA-SHA2-128-24: calldata bytes: 4036
+  SLH-DSA-SHA2-128-24: calldata zero bytes: 152
+  SLH-DSA-SHA2-128-24: execution gas (call, warm): 139472
+
+[PASS] test_slhDsa_memory_highwater_40k() (gas: 4287361)
+Logs:
+  SLH-DSA-SHA2-128-24 (mem 40k words): signature bytes: 3856
+  SLH-DSA-SHA2-128-24 (mem 40k words): calldata bytes: 4036
+  SLH-DSA-SHA2-128-24 (mem 40k words): calldata zero bytes: 152
+  SLH-DSA-SHA2-128-24 (mem 40k words): execution gas (call, warm): 139472
+
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 20.23ms (84.92ms CPU time)
+
+Ran 1 test suite in 37.81ms (20.23ms CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)

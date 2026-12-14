@@ -1,0 +1,59 @@
+Compiling 6 files with Solc 0.8.39
+Solc 0.8.39 finished in 12.45s
+Compiler run successful!
+
+Ran 13 tests for test/Addendum.t.sol:AddendumTest
+[PASS] test_neg_control_pinned_vector_still_verifies() (gas: 148483)
+[PASS] test_neg_slhDsa_mutated_message_every_bit() (gas: 44941192)
+[PASS] test_neg_slhDsa_mutated_signature_every_byte_boundary() (gas: 2454039)
+[PASS] test_neg_slhDsa_swapped_key_halves() (gas: 144679)
+[FAIL: pkSeed bit flipped: call reverted instead of returning false] test_neg_slhDsa_wrong_public_key_every_bit() (gas: 9939)
+[FAIL: signature one byte longer: call reverted instead of returning false] test_neg_slhDsa_wrong_signature_length() (gas: 11173)
+[PASS] test_reconfirm_layered_fmp_1MB() (gas: 2339865)
+Logs:
+  leanSPHINCS-layered v0 (fmp advanced ~1 MB): free-memory pointer at bracket start: 1016000
+  leanSPHINCS-layered v0 (fmp advanced ~1 MB): execution gas (call, warm): 82062
+
+[PASS] test_reconfirm_leanSphincs() (gas: 179210)
+Logs:
+  leanSPHINCS: free-memory pointer at bracket start: 11808
+  leanSPHINCS: execution gas (call, warm): 81919
+
+[PASS] test_reconfirm_leanSphincsLayered() (gas: 181285)
+Logs:
+  leanSPHINCS-layered v0: free-memory pointer at bracket start: 15936
+  leanSPHINCS-layered v0: execution gas (call, warm): 82062
+
+[PASS] test_reconfirm_leanSphincs_fmp_1MB() (gas: 2321360)
+Logs:
+  leanSPHINCS (fmp advanced ~1 MB): free-memory pointer at bracket start: 1011840
+  leanSPHINCS (fmp advanced ~1 MB): execution gas (call, warm): 81919
+
+[PASS] test_reconfirm_leanSphincs_fmp_3MB() (gas: 18048720)
+Logs:
+  leanSPHINCS (fmp advanced ~3 MB): free-memory pointer at bracket start: 3011840
+  leanSPHINCS (fmp advanced ~3 MB): execution gas (call, warm): 81919
+
+[PASS] test_reconfirm_slhDsa_128_24() (gas: 292847)
+Logs:
+  SLH-DSA-SHA2-128-24: free-memory pointer at bracket start: 8192
+  SLH-DSA-SHA2-128-24: execution gas (call, warm): 139472
+
+[PASS] test_reconfirm_slhDsa_fmp_1MB() (gas: 2421772)
+Logs:
+  SLH-DSA-SHA2-128-24 (fmp advanced ~1 MB): free-memory pointer at bracket start: 1008256
+  SLH-DSA-SHA2-128-24 (fmp advanced ~1 MB): execution gas (call, warm): 139472
+
+Suite result: FAILED. 11 passed; 2 failed; 0 skipped; finished in 813.63ms (978.41ms CPU time)
+
+Ran 1 test suite in 825.74ms (813.63ms CPU time): 11 tests passed, 2 failed, 0 skipped (13 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/Addendum.t.sol:AddendumTest
+[FAIL: pkSeed bit flipped: call reverted instead of returning false] test_neg_slhDsa_wrong_public_key_every_bit() (gas: 9939)
+[FAIL: signature one byte longer: call reverted instead of returning false] test_neg_slhDsa_wrong_signature_length() (gas: 11173)
+
+Encountered a total of 2 failing tests, 11 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

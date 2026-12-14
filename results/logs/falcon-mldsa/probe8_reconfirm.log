@@ -1,0 +1,80 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 86.80s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+   --> test/PROFILE_E2E.t.sol:105:5:
+    |
+105 |     function test_profile_00_verify() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/PROFILE_E2E.t.sol:242:5:
+    |
+242 |     function test_profile_10_stages() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/PROFILE_E2E.t.sol:375:5:
+    |
+375 |     function test_profile_20_ntt_layers() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/Probe8_MLDSA.t.sol:47:5:
+   |
+47 |     function _runAt(uint256 target) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 5 tests for test/Probe8_MLDSA.t.sol:Probe8MLDSA
+[PASS] test_J1_mldsa_low() (gas: 3882430)
+Logs:
+  J1 ML-DSA-44 LOW baseline
+    fmp at measure: 40032
+      A raw staticcall (no caller alloc): 1225581
+      B high-level call (marshal+call)  : 1231529
+
+[PASS] test_J2_mldsa_high() (gas: 31613864)
+Logs:
+  J2 ML-DSA-44 HIGH baseline
+    fmp at measure: 3760032
+      A raw staticcall (no caller alloc): 1225581
+      B high-level call (marshal+call)  : 1270128
+
+[PASS] test_profile_00_verify() (gas: 1407075)
+Logs:
+  verify() external-call gas: 1231201
+
+[PASS] test_profile_10_stages() (gas: 2699584)
+Logs:
+  stage pk size check (lazy blob)    : 4774
+  stage unpackH (84B)                : 8082
+  stage unpackZ+norm (2304B)         : 77481
+  stage mu (batched SHAKE, 1 call)   : 48367
+  stage sampleInBall (1 perm)        : 64306
+  stage nttFw(c)  (1 transform)      : 44906
+  stage nttFw(z)  (4 transforms)     : 180744
+  stage matvec 4 rows (+pk row copy) : 222345
+  stage nttInv x4 (reduce folded in) : 214544
+  stage useHint+w1Encode             : 71370
+  stage finalHash (batched, 7 perms) : 296368
+  harness slice copies (see header)  : 1516
+  staged kernel sum                  : 1233287
+  external verify() on same fixture  : 1231506
+  residual NEGATIVE (stagedSum-verify): 1781
+
+[PASS] test_profile_20_ntt_layers() (gas: 427020)
+Logs:
+  nttFwV3 total (shipped, real z)    : 44931
+    fwd pass 1 : 11301
+    fwd pass 2 : 12977
+    fwd pass 3 : 20543
+  nttInvV3 total (shipped)           : 53591
+    inv pass 1 : 20860
+    inv pass 2 : 9948
+    inv pass 3 : 8894
+    inv pass 4 : 13832
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 3.90s (151.67ms CPU time)
+
+Ran 1 test suite in 3.91s (3.90s CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

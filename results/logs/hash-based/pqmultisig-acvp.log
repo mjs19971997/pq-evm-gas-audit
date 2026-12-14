@@ -1,0 +1,35 @@
+Compiling 27 files with Solc 0.8.39
+Solc 0.8.39 finished in 43.38s
+Compiler run successful!
+
+Ran 11 tests for test/SLHDSAAcvp.t.sol:SLHDSAAcvpTest
+[PASS] testFuzz_Differential_BitFlipInPkOrCtxOrMsg(bytes32,uint8,uint8) (runs: 256, μ: 6279557, ~: 6268109)
+[PASS] testFuzz_Differential_BitFlipInSignature(uint16,uint8) (runs: 256, μ: 9440454, ~: 9424731)
+[PASS] testFuzz_Differential_CtxOver255ReturnsFalse(uint16) (runs: 256, μ: 2297858, ~: 2297820)
+[PASS] testFuzz_Differential_MalformedInputsNeverRevert(bytes32,bytes,bytes,bytes) (runs: 256, μ: 22624, ~: 22624)
+[PASS] testFuzz_Differential_WrongSigLengthReturnsFalse(uint16) (runs: 256, μ: 325810, ~: 324834)
+[PASS] test_GasStarvation_MustRevertNeverReturnCorruptedBool() (gas: 2786641)
+[PASS] test_Optimized_NIST_ACVP_SigGen_All28() (gas: 69826611)
+Logs:
+  Optimized ACVP sigGen 28/28 PASS | avg valid gas: 817057
+
+[PASS] test_Optimized_NIST_ACVP_SigVer_All28() (gas: 54136221)
+Logs:
+  Optimized ACVP sigVer 28/28 PASS | avg valid gas: 671914
+
+[PASS] test_Reference_NIST_ACVP_SigGen_All28() (gas: 178776241)
+Logs:
+  Reference ACVP sigGen 28/28 PASS | avg valid gas: 4708104
+
+[PASS] test_Reference_NIST_ACVP_SigVer_All28() (gas: 130958100)
+Logs:
+  Reference ACVP sigVer 28/28 PASS | avg valid gas: 4505063
+
+[PASS] test_VerifyDigest32_ValidSignatureParityAndGas() (gas: 18086876)
+Logs:
+  Reference verifyDigest32 gas: 4700085
+  Optimized verifyDigest32 gas: 659254
+
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 13.43s (32.16s CPU time)
+
+Ran 1 test suite in 13.44s (13.43s CPU time): 11 tests passed, 0 failed, 0 skipped (11 total tests)

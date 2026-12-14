@@ -1,0 +1,25 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/ProbeD_ethdilithiumKAT.t.sol:ProbeDilithiumEVM
+[PASS] testVerify() (gas: 19846697)
+Logs:
+  HIGH-LEVEL bracket (repo method) gas: 4914156
+  IMMUNE bracket (call-only)       gas: 4911162
+  marshalling delta                   : 2994
+  signature bytes                     : 2420
+  message bytes                       : 528
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 112.66ms (104.19ms CPU time)
+
+Ran 1 test for test/ProbeD_dilithiumKATS.t.sol:ProbeDilithiumNIST
+[PASS] testVerify() (gas: 29988808)
+Logs:
+  HIGH-LEVEL bracket (repo method) gas: 8294917
+  IMMUNE bracket (call-only)       gas: 8292246
+  marshalling delta                   : 2671
+  signature bytes                     : 2420
+  message bytes                       : 33
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 159.26ms (150.89ms CPU time)
+
+Ran 2 test suites in 167.40ms (271.92ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

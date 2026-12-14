@@ -1,0 +1,71 @@
+Compiling 2 files with Solc 0.8.30
+Solc 0.8.30 finished in 267.58s
+Compiler run successful!
+
+Ran 4 tests for test/KAT_MLDSA44.t.sol:KATMLDSA44Test
+[PASS] test_kat_shard0() (gas: 231864486)
+Logs:
+  KAT shard, cases / distinct keys / must-accept: 25 25 25
+
+[PASS] test_kat_shard1() (gas: 231912062)
+Logs:
+  KAT shard, cases / distinct keys / must-accept: 25 25 25
+
+[PASS] test_kat_shard2() (gas: 232675543)
+Logs:
+  KAT shard, cases / distinct keys / must-accept: 25 25 25
+
+[PASS] test_kat_shard3() (gas: 233416452)
+Logs:
+  KAT shard, cases / distinct keys / must-accept: 25 25 25
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 6.83s (12.70s CPU time)
+
+Ran 11 tests for test/ACVP_MLDSA44.t.sol:ACVPMLDSA44Test
+[PASS] test_acvp_eip3541_pk_prefix() (gas: 48523698)
+Logs:
+  EIP-3541: raw 0xEF payload undeployable; 0x00-prefixed layout verifies N vectors: 1
+
+[PASS] test_acvp_shard0() (gas: 258884623)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 28 3 25
+
+[PASS] test_acvp_shard1() (gas: 260300750)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 28 4 24
+
+[PASS] test_acvp_shard2() (gas: 253375101)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 28 4 24
+
+[PASS] test_acvp_shard3() (gas: 278149602)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 27 2 25
+
+[PASS] test_acvp_shard4() (gas: 235032211)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 27 3 24
+
+[PASS] test_acvp_shard5() (gas: 296222696)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 27 2 25
+
+[PASS] test_acvp_tr1_shard0() (gas: 338492490)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 30 1 29
+
+[PASS] test_acvp_tr1_shard1() (gas: 337747124)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 30 3 27
+
+[PASS] test_acvp_tr1_shard2() (gas: 335667999)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 30 0 30
+
+[PASS] test_acvp_tr1_shard3() (gas: 326025953)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 30 1 29
+
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 7.08s (39.13s CPU time)
+
+Ran 2 test suites in 7.09s (13.91s CPU time): 15 tests passed, 0 failed, 0 skipped (15 total tests)

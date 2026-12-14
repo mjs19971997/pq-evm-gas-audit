@@ -1,0 +1,35 @@
+No files changed, compilation skipped
+
+Ran 5 tests for test/Bench.t.sol:BenchTest
+[PASS] test_leanSphincs() (gas: 1262139)
+Logs:
+  leanSPHINCS: signature bytes: 5646
+  leanSPHINCS: calldata bytes: 5860
+  leanSPHINCS: calldata zero bytes: 170
+  leanSPHINCS: execution gas (call, warm): 81919
+
+[PASS] test_leanSphincs_memory_highwater_40k() (gas: 4505685)
+Logs:
+  leanSPHINCS (mem 40k words): signature bytes: 5646
+  leanSPHINCS (mem 40k words): calldata bytes: 5860
+  leanSPHINCS (mem 40k words): calldata zero bytes: 170
+  leanSPHINCS (mem 40k words): execution gas (call, warm): 81919
+
+[PASS] test_no_storage_in_verify() (gas: 240017)
+[PASS] test_slhDsaSha2_128_24() (gas: 1043655)
+Logs:
+  SLH-DSA-SHA2-128-24: signature bytes: 3856
+  SLH-DSA-SHA2-128-24: calldata bytes: 4036
+  SLH-DSA-SHA2-128-24: calldata zero bytes: 152
+  SLH-DSA-SHA2-128-24: execution gas (call, warm): 139472
+
+[PASS] test_slhDsa_memory_highwater_40k() (gas: 4287334)
+Logs:
+  SLH-DSA-SHA2-128-24 (mem 40k words): signature bytes: 3856
+  SLH-DSA-SHA2-128-24 (mem 40k words): calldata bytes: 4036
+  SLH-DSA-SHA2-128-24 (mem 40k words): calldata zero bytes: 152
+  SLH-DSA-SHA2-128-24 (mem 40k words): execution gas (call, warm): 139472
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 20.16ms (53.20ms CPU time)
+
+Ran 1 test suite in 34.09ms (20.16ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

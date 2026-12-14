@@ -1,0 +1,70 @@
+Compiling 2 files with Solc 0.8.39
+Solc 0.8.39 finished in 22.54s
+Compiler run successful!
+
+Ran 8 tests for test/Slhdsa128s.t.sol:Slhdsa128sTest
+[PASS] test_128s_optimized_acvp_external_tc258() (gas: 2896451)
+Logs:
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): calldata bytes: 9092
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): calldata zero bytes: 258
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): free-memory pointer at bracket start: 26272
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 258 (msg 762B, ctx 216B): execution gas (call, warm): 597662
+
+[PASS] test_128s_optimized_acvp_external_tc263() (gas: 4153918)
+Logs:
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): calldata bytes: 15812
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): calldata zero bytes: 303
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): free-memory pointer at bracket start: 39712
+  SLH-DSA-SHA2-128s optimized verify ACVP tcId 263 (msg 7472B, ctx 208B): execution gas (call, warm): 612973
+
+[PASS] test_128s_optimized_acvp_internal_tc427() (gas: 2763824)
+Logs:
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): calldata bytes: 8292
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): calldata zero bytes: 166
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): free-memory pointer at bracket start: 24704
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 427 (msg 253B): execution gas (call, warm): 608287
+
+[PASS] test_128s_optimized_acvp_internal_tc428() (gas: 2996898)
+Logs:
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): calldata bytes: 9636
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): calldata zero bytes: 189
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): free-memory pointer at bracket start: 27392
+  SLH-DSA-SHA2-128s optimized verifyInternal ACVP tcId 428 (msg 1576B): execution gas (call, warm): 601555
+
+[PASS] test_128s_optimized_digest32() (gas: 2799610)
+Logs:
+  SLH-DSA-SHA2-128s optimized verifyDigest32: signature bytes: 7856
+  SLH-DSA-SHA2-128s optimized verifyDigest32: calldata bytes: 8100
+  SLH-DSA-SHA2-128s optimized verifyDigest32: calldata zero bytes: 187
+  SLH-DSA-SHA2-128s optimized verifyDigest32: free-memory pointer at bracket start: 24256
+  SLH-DSA-SHA2-128s optimized verifyDigest32: execution gas (call, warm): 643284
+
+[PASS] test_128s_reference_acvp_external_tc258() (gas: 9719352)
+Logs:
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): signature bytes: 7856
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): calldata bytes: 9092
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): calldata zero bytes: 258
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): free-memory pointer at bracket start: 26272
+  SLH-DSA-SHA2-128s reference verify ACVP tcId 258 (msg 762B, ctx 216B): execution gas (call, warm): 4009090
+
+[PASS] test_128s_reference_digest32() (gas: 10059607)
+Logs:
+  SLH-DSA-SHA2-128s reference verifyDigest32: signature bytes: 7856
+  SLH-DSA-SHA2-128s reference verifyDigest32: calldata bytes: 8100
+  SLH-DSA-SHA2-128s reference verifyDigest32: calldata zero bytes: 187
+  SLH-DSA-SHA2-128s reference verifyDigest32: free-memory pointer at bracket start: 24256
+  SLH-DSA-SHA2-128s reference verifyDigest32: execution gas (call, warm): 4273260
+
+[PASS] test_128s_rejection_semantics() (gas: 10785655)
+Logs:
+  128s optimized: accepted (must be 0): 0
+  128s optimized: rejected by returning false: 18
+  128s optimized: rejected by reverting: 0
+
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 326.44ms (995.25ms CPU time)
+
+Ran 1 test suite in 334.53ms (326.44ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)

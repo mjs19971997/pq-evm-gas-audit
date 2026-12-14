@@ -1,0 +1,13 @@
+=== effect of via-IR on ETHDILITHIUM (immune bracket, solc 0.8.30, opt 10000, osaka) ===
+verifier                                           legacy     via-IR     delta      pct
+ZKNOX_dilithium (FIPS 204, msg 33 B)            8,129,744  8,292,246  +162,502   +2.00%
+ZKNOX_ethdilithium (keccak PRNG, msg 528 B)     4,834,723  4,911,162   +76,439   +1.58%
+
+=== effect on the 6.6x ratio (numerator / Fireblocks 1,225,581) ===
+  as each project ships (legacy numerator, via-IR denominator): 6.63x
+  matched codegen, both via-IR                                : 6.77x
+  published claim                                             : 6.58x
+
+  -> via-IR makes ETHDILITHIUM WORSE, so matching codegen does not shrink
+     the ratio; it grows it slightly. The fairness concern in F.3 is resolved
+     against itself: the as-shipped 6.63x is the CONSERVATIVE figure.

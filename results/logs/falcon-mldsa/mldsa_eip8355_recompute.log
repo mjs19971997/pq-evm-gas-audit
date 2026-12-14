@@ -1,0 +1,21 @@
+=== ML-DSA-44 calldata under the Addendum F rule, vs EIP-8355 base 6500 ===
+pk=1312B sig=2420B msg=32B
+
+EIP-8355 VERIFY_MLDSA44: BASE 6500 + 6*ceil(max(0,3764-1312-2420)/32)
+                       = 6500 + 6*1 = 6506 gas
+
+R4 precompile input, raw pk||sig||msg : 3764 B, 28 zero bytes
+   tokens = 14972
+   floor  = 21000 + 10*14972 = 170720
+   floor / EIP-8355 price = 26.2x
+
+R2 contract call, selector+abi.encode(pk,sig,msg): 3972 B, 222 zero bytes
+   tokens = 15222
+   floor  = 21000 + 10*15222 = 173220
+
+R3 contract call, key pre-registered (address+msg+sig): 2628 B
+   tokens = 9993
+   floor  = 21000 + 10*9993 = 120930
+   exec measured (immune bracket) = 1225581
+   billed = max(21000+4*9993+1225581, 120930) = 1286553
+   calldata share of billed = 3.11%

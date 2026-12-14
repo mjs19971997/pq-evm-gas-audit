@@ -1,0 +1,7 @@
+KAT shards: 4
+  cases: 100  distinct keys: 100  must-accept: 100
+ACVP shards: 10
+  cases: 285  must-accept: 23  must-reject: 262  (acc+rej=285)
+
+TOTAL ML-DSA-44 vectors now exercised on-chain: 386
+  of which NEGATIVE (must-reject): 262

@@ -1,0 +1,62 @@
+Compiling 3 files with Solc 0.8.25
+Solc 0.8.25 finished in 16.35s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/falcon_KAT_file.t.sol:17:5:
+   |
+17 |     function test_verifyAllKATVectors() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/falcon_KAT_file.t.sol:62:5:
+   |
+62 |     function test_verifyKATVector0() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/Probe2.t.sol:44:5:
+   |
+44 |     function test_C2_perVectorSpread() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 2 tests for test/Probe2.t.sol:Probe2
+[PASS] test_C1_coolCalibration() (gas: 45441)
+Logs:
+  trivial callee warm STATICCALL cost: 7258
+  trivial callee after vm.cool      : 5255
+  delta (expected +2500 if cold)    : NEGATIVE
+    warm: 7258  cooled: 5255
+
+[PASS] test_C2_perVectorSpread() (gas: 1345039554)
+Logs:
+    vector 0 mlen 33
+       sm_bytes 691 exec_gas 5239795
+    vector 1 mlen 66
+       sm_bytes 725 exec_gas 5266803
+    vector 2 mlen 99
+       sm_bytes 760 exec_gas 5249753
+    vector 3 mlen 132
+       sm_bytes 788 exec_gas 5272717
+    vector 4 mlen 165
+       sm_bytes 818 exec_gas 5298096
+    vector 5 mlen 198
+       sm_bytes 853 exec_gas 5560391
+    vector 6 mlen 231
+       sm_bytes 885 exec_gas 5588471
+    vector 7 mlen 264
+       sm_bytes 916 exec_gas 5568153
+    vector 8 mlen 297
+       sm_bytes 952 exec_gas 5597912
+    vector 9 mlen 330
+       sm_bytes 988 exec_gas 5628627
+  === fixed boundary, 10 NIST KAT vectors ===
+    n: 10
+    min exec_gas: 5239795
+    max exec_gas: 5628627
+    mean exec_gas: 5427071
+    spread max-min: 388832
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 8.80s (8.80s CPU time)
+
+Ran 1 test suite in 8.81s (8.80s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

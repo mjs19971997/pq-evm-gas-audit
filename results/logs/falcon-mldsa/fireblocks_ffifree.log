@@ -1,0 +1,350 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/ZZZ_calib.t.sol:CalibTest
+[PASS] testCalib() (gas: 334026)
+Logs:
+  loop1024_add: 54307
+  loop1024_mload_add: 85038
+  loop1024_mulmod: 65574
+  loop1024_10ops: 99357
+  straightline_64_mulmod: 2
+  keccak256_1024B: 236
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 10.14ms (5.16ms CPU time)
+
+Ran 1 test for test/ZZZ_decode.t.sol:DecodeFloorTest
+[FAIL: vm.ffi: failed to execute command "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": The system cannot find the path specified. (os error 3)] testDecodeFloor() (gas: 38061)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 15.21ms (8.73ms CPU time)
+
+Ran 1 test for test/ZZZR_size.t.sol:ZZZRSizeTest
+[PASS] testComponentContractSizes() (gas: 18541159)
+Logs:
+  EIP-170 runtime limit bytes: 24576
+  KeccakOnlyProbe (shake256Fast incl. unrolled f1600): 35060
+  NttOnlyProbe (V3 NTT + packed MAC): 6683
+  AllComponentsProbe (shake+f1600+NTT+MAC+decode+hint): 42890
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 12.18ms (7.70ms CPU time)
+
+Ran 1 test for test/ZZZ_opkeccak.t.sol:OpKeccakBenchTest
+[PASS] testOpKeccakGasAndCrossCheck() (gas: 630850)
+Logs:
+  libkeccak_op_permutation: 104309
+  libkeccak_op_permutation_2: 104307
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 8.26ms (6.47ms CPU time)
+
+Ran 7 tests for test/FV6_NttRegionCoverage.t.sol:FV6_NttRegionCoverage
+[PASS] testDroppedOffsetDestroysSwarLaneIndependence() (gas: 4514)
+[PASS] testOneDroppedOffsetUnderflowsInEvmArithmetic() (gas: 6722)
+[PASS] testPayloadAfterTheLastMarkerBreaksTheExitPostcondition() (gas: 7531)
+[PASS] testPayloadBeforeTheFirstMarkerBreaksTheEntryPrecondition() (gas: 5679)
+[PASS] testPayloadBeforeTheFirstMarkerIsInvisibleToFunctionalTesting() (gas: 1375152)
+[PASS] testRegionCountIsBlocksPlusHeadAndTail() (gas: 245720)
+[PASS] testShippedTransformsRoundTripAndExitCanonical() (gas: 686907)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 36.46ms (28.76ms CPU time)
+
+Ran 7 tests for test/Stages.t.sol:StagesTest
+[PASS] test_stage_10_decode() (gas: 3173163)
+Logs:
+  unpackZStrict(2304B): 138599
+  unpackHFast(84B): 17284
+
+[PASS] test_stage_20_ntt() (gas: 275965)
+Logs:
+  packCoeffs(256): 9308
+  nttFwV3: 45753
+  nttInvV3: 54473
+  iunpackCoeffs: 12695
+  packFromFlat: 9675
+
+[PASS] test_stage_30_matvec() (gas: 487162)
+Logs:
+  macCompactLazy(1 of 16): 14211
+  macSubCT1Lazy(1 of 4): 15744
+  reducePacked(1 of 4): 10698
+
+[PASS] test_stage_40_usehint() (gas: 601939)
+Logs:
+  useHintFast2(+w1Encode): 166284
+
+[PASS] test_stage_50_shake() (gas: 475885)
+Logs:
+  shake256(66B->64B) [1 perm]: 50578
+  shake256(832B->32B) [7 perms]: 341724
+  shake256(32B->136B) [1 perm]: 50604
+
+[PASS] test_stage_51_sampleinball() (gas: 77231)
+Logs:
+  sampleInBallE2E (incl 1 perm): 71355
+
+[PASS] test_stage_60_memory_highwater() (gas: 686281)
+Logs:
+  free_mem_after_4_ntts: 144256
+  gas_for_4_ntts_incl_alloc: 660433
+
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 70.27ms (55.70ms CPU time)
+
+Ran 8 tests for test/ZZZ_invntt.t.sol:InvNttTest
+[PASS] testCorrectnessInvV3Direct() (gas: 5647972)
+[PASS] testCorrectnessInvV3Roundtrip() (gas: 2473899)
+[PASS] testFoldedConstants() (gas: 5141)
+[PASS] testGasInvPackUnpack() (gas: 119090)
+Logs:
+  ipackCoeffs 256->64 gas: 9269
+  iunpackCoeffs 64->256 gas: 12539
+
+[PASS] testGasInvV1Baseline() (gas: 492552)
+Logs:
+  V1 nttInv (repo oracle) fresh-mem gas: 215899
+
+[PASS] testGasInvV3() (gas: 366030)
+Logs:
+  V3 packed SWAR inverse gas (canonical output): 54419
+    invV3 L1+L2 fused t=1,2 20860
+    invV3 L3 t=4 9948
+    invV3 L4 t=8 8894
+    invV3 L5 t=16 13832
+    invV3 L6 t=32 1073383626
+    invV3 L7+L8+scale fused 0
+  x4 transforms (verifier budget): 217676
+
+[PASS] testInvBarrettDomain() (gas: 974838)
+[PASS] testInvV3OutputCanonical() (gas: 337890)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 132.97ms (131.14ms CPU time)
+
+Ran 5 tests for test/NttMicro.t.sol:NttMicroTest
+[PASS] test_ntt_00_forward_layer_profile() (gas: 333330)
+Logs:
+  nttFwV3 total: 45840
+    fwd segment 1 11301
+    fwd segment 2 12977
+    fwd segment 3 20543
+
+[PASS] test_ntt_01_inverse_layer_profile() (gas: 240905)
+Logs:
+  nttInvV3 total: 54337
+    inv segment 1 20836
+    inv segment 2 9921
+    inv segment 3 8891
+    inv segment 4 13834
+
+[PASS] test_ntt_10_loop_tax() (gas: 50188)
+Logs:
+  rolled 64x (mload+add+mstore): 3827
+  unrolled x2: 2887
+  unrolled x4: 2329
+  indexed loop (shl address calc): 5357
+
+[PASS] test_ntt_20_reduction_forms() (gas: 129039)
+Logs:
+  256x two-step lane-local Barrett (scalar): 28204
+  256x packed 4-lane block (= 1024 coeffs): 31276
+  256x MOD: 16431
+  256x MULMOD(x,1,Q): 17958
+
+[PASS] test_ntt_30_accumulator_traffic() (gas: 154564)
+Logs:
+  4 separate accumulate passes: 19371
+  1 fused accumulate pass: 5742
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 12.49ms (11.35ms CPU time)
+
+Ran 2 tests for test/SEC3_HintPaddingGrid.t.sol:SEC3HintPaddingGridTest
+[PASS] test_padding_gate_at_both_word_boundaries() (gas: 194522)
+[PASS] test_padding_gate_over_the_complete_weight_x_position_grid() (gas: 25487014)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 258.51ms (257.61ms CPU time)
+
+Ran 18 tests for test/FV3_NttLaneBounds.t.sol:FV3_NttLaneBounds
+[PASS] testBarrettFirstFailureIsExact() (gas: 7618)
+[PASS] testForwardBarrettAtDomainEndpoints() (gas: 18196)
+[PASS] testForwardLaneGrowthClosure() (gas: 14994)
+[PASS] testForwardOffsetConstantIsTwoQPerLane() (gas: 6442)
+[PASS] testFuzzAccumulatorLaneStaysUnderEntryBound(uint256,uint256,uint256,uint256,uint256,uint256) (runs: 256, μ: 25763, ~: 25912)
+Logs:
+  Bound result 768
+  Bound result 3296
+  Bound result 2964513
+  Bound result 2365951
+  Bound result 3570144
+  Bound result 7470090
+
+[PASS] testFuzzForwardBarrettDomain(uint256) (runs: 256, μ: 7774, ~: 7961)
+Logs:
+  Bound result 815358000495361
+
+[PASS] testFuzzForwardButterflyStaysInBounds(uint256,uint256,uint256) (runs: 256, μ: 18223, ~: 18173)
+Logs:
+  Bound result 80713658
+  Bound result 55070702
+  Bound result 5389941
+
+[PASS] testFuzzInverseBarrettDomain(uint256) (runs: 256, μ: 7747, ~: 7939)
+Logs:
+  Bound result 8470572723183164
+
+[PASS] testFuzzInverseButterflyStaysInBounds(uint256,uint256,uint256,uint8) (runs: 256, μ: 21481, ~: 21624)
+Logs:
+  Bound result 6
+  Bound result 440540776
+  Bound result 482
+  Bound result 7266
+
+[PASS] testFuzzInverseEntryFoldL1(uint256,uint256,uint256) (runs: 256, μ: 17132, ~: 17183)
+Logs:
+  Bound result 3164506820852718
+  Bound result 3846888144957687
+  Bound result 5389941
+
+[PASS] testFuzzInverseEntryFoldL2(uint256,uint256,uint256,uint256,uint256) (runs: 256, μ: 25707, ~: 25586)
+Logs:
+  Bound result 13262371671
+  Bound result 5152
+  Bound result 4201457
+  Bound result 7674267
+  Bound result 3392043
+
+[PASS] testFuzzPackedReductionIsFourScalarReductions(uint256,uint256,uint256,uint256) (runs: 256, μ: 21306, ~: 21161)
+Logs:
+  Bound result 7827823344583939
+  Bound result 482
+  Bound result 7266
+  Bound result 1798
+
+[PASS] testInverseBarrettAtDomainEndpoints() (gas: 18674)
+[PASS] testInverseEntryFoldClosure() (gas: 8779)
+[PASS] testInverseLaneGrowthClosure() (gas: 9465)
+[PASS] testInverseOffsetConstantsAreKqPerLane() (gas: 14185)
+[PASS] testReductionIsLaneLocal() (gas: 6623)
+[PASS] testStepOneAloneIsNotEnough() (gas: 4541)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 817.67ms (1.04s CPU time)
+
+Ran 14 tests for test/Kernels.t.sol:KernelsTest
+[PASS] test_kernel_10_unpackZPacked_matches_reference() (gas: 50867721)
+[PASS] test_kernel_11_unpackZPacked_rejects_out_of_range() (gas: 61553021)
+[PASS] test_kernel_12_unpackZ_gas() (gas: 7822932)
+Logs:
+  unpackZStrict: 154986
+  4x packFromFlat: 41562
+  reference total: 196548
+  unpackZPacked (shipped): 82834
+  saving: 113714
+
+[PASS] test_kernel_20_useHintSwar_matches_reference() (gas: 3333767)
+[PASS] test_kernel_21_useHintSwar_boundaries() (gas: 2315239)
+[PASS] test_kernel_22_useHint_gas() (gas: 800605)
+Logs:
+  4x iunpackCoeffs: 66953
+  useHintFast2: 166400
+  reference total: 233353
+  useHintSwar (shipped): 72069
+  saving: 161284
+
+[PASS] test_kernel_30_sampleInBallPacked_matches_reference() (gas: 1734887)
+[PASS] test_kernel_31_sampleInBall_gas() (gas: 157423)
+Logs:
+  sampleInBallE2E: 70973
+  packCoeffs: 9119
+  reference total: 80092
+  sampleInBallPacked (shipped): 63978
+
+[PASS] test_kernel_40_matvec_pre_matches_reference() (gas: 1107076)
+[PASS] test_kernel_41_matvec_worstcase() (gas: 291661)
+[PASS] test_kernel_42_matvec_gas() (gas: 340815)
+Logs:
+  macCompactLazy: 14217
+  macCompactPre : 12870
+  macSubCT1Lazy : 15744
+  macSubCT1Pre  : 13245
+  matvec saving per verify (16x + 4x): 31548
+
+[PASS] test_kernel_50_matvecRow_matches_reference() (gas: 1762195)
+[PASS] test_kernel_51_matvecRow_worstcase() (gas: 746882)
+[PASS] test_kernel_52_matvecRow_gas() (gas: 1102297)
+Logs:
+  5-pass row (macCompactPre x4 + macSubCT1Pre): 67464
+  2-pass fused matvecRow: 57723
+  saving per verify (x4 rows): 38964
+
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 817.05ms (1.08s CPU time)
+
+Ran 4 tests for test/SEC_sampleinball.t.sol:SECSampleInBallTest
+[PASS] test_rejection_loop_fits_a_single_block() (gas: 72110707)
+Logs:
+  SampleInBall rejection bytes over 1024 attacker-chosen c~:
+     max / mean(x100) / available: 49 4215 128
+
+[PASS] test_shipped_and_reference_samplers_agree() (gas: 51762797)
+[PASS] test_shipped_sampler_gas_is_bounded() (gas: 4088913)
+Logs:
+  sampleInBallPacked gas min / max over 64 c~: 61951 64614
+
+[PASS] test_xof_continuation_is_transparent() (gas: 39957693)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 617.29ms (1.43s CPU time)
+
+Ran 12 tests for test/ZZZ_fastkeccak170.t.sol:ZZZFastKeccak170Test
+[PASS] test_deployable_underEIP170_viaRealCreate() (gas: 5006760)
+Logs:
+  helper runtime size (bytes): 21622
+  EIP-170 headroom (bytes): 2954
+
+[PASS] test_f1600Fast170_matches_reference() (gas: 3803619)
+[PASS] test_gas_f1600Fast170() (gas: 206206)
+Logs:
+  f1600Fast170 call 1 gas (cold): 44076
+  f1600Fast170 call 2 gas (warm): 44073
+  f1600Fast170 call 3 gas (warm): 44082
+  f1600Fast170 call 4 gas (warm): 44076
+  warm delta vs 44750 baseline (call 3): -668
+
+[PASS] test_gas_shake256Batch170() (gas: 904659)
+Logs:
+  shake256Batch170(98B in, 64B out) gas [1 permutation]: 45361
+     vs lane sponge, same shape: 47451
+  shake256Batch170(832B in, 32B out) gas [7 permutations]: 293612
+     vs lane sponge, same shape: 319752
+
+[PASS] test_gas_shake256Fast170() (gas: 545294)
+Logs:
+  shake256Fast170(32B in, 32B out) gas: 47429
+  shake256Fast170(832B in, 32B out) gas [7 permutations]: 319752
+
+[PASS] test_shake256Batch170_KATs() (gas: 639022)
+[PASS] test_shake256Batch170_equivalence_sweep() (gas: 16251120)
+[PASS] test_shake256Batch170_guards_and_failClosed() (gas: 415896)
+[PASS] test_shake256Fast170_empty_KAT() (gas: 53627)
+[PASS] test_shake256Fast170_mldsaShape_KAT() (gas: 442453)
+[PASS] test_shake256Fast170_multiBlock_KAT() (gas: 313899)
+[PASS] test_shake256Fast170_singleBlock_KAT() (gas: 58241)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 1.69s (220.50ms CPU time)
+
+Ran 17 tests for test/FV_Kernels.t.sol:FVKernelsTest
+[PASS] testFuzz_FV2_barrett_kernels_are_the_shipped_reductions(uint256) (runs: 256, μ: 9428, ~: 9428)
+[PASS] testFuzz_FV_a_bitExtract(bytes32) (runs: 256, μ: 5970, ~: 5970)
+[PASS] testFuzz_FV_b_useHint(uint256,bool) (runs: 256, μ: 4188, ~: 4184)
+[PASS] testFuzz_FV_c_barrett(uint256) (runs: 256, μ: 1366, ~: 1366)
+[PASS] testFuzz_FV_c_swarLanes(uint64,uint64,uint64,uint64) (runs: 256, μ: 5561, ~: 5561)
+[PASS] testFuzz_FV_f_pack6(uint8,uint8,uint8,uint8) (runs: 256, μ: 924, ~: 936)
+[PASS] test_FV_a_zDecodeExhaustive2p18() (gas: 213647636)
+[PASS] test_FV_b_useHintAllClasses() (gas: 611340)
+[PASS] test_FV_b_useHintDomainIsTight() (gas: 1282)
+[PASS] test_FV_b_useHintRandomSample() (gas: 3519489)
+[PASS] test_FV_c_barrettBoundaries() (gas: 10901)
+[PASS] test_FV_c_barrettDomainTightness() (gas: 459)
+[PASS] test_FV_c_barrettRandomSample() (gas: 4353668)
+[PASS] test_FV_c_step2IsLoadBearing() (gas: 679)
+[PASS] test_FV_c_swarLanesNoLeak() (gas: 3854639)
+[PASS] test_FV_f_pack6Exhaustive2d() (gas: 1844835)
+[PASS] test_FV_f_pack6Exhaustive3d() (gas: 3279)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 1.71s (2.28s CPU time)
+
+Ran 14 test suites in 1.72s (6.20s CPU time): 97 tests passed, 1 failed, 0 skipped (98 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/ZZZ_decode.t.sol:DecodeFloorTest
+[FAIL: vm.ffi: failed to execute command "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": The system cannot find the path specified. (os error 3)] testDecodeFloor() (gas: 38061)
+
+Encountered a total of 1 failing tests, 97 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

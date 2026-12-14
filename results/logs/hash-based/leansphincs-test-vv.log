@@ -1,0 +1,102 @@
+No files changed, compilation skipped
+
+Ran 36 tests for test/LeanSphincs.t.sol:LeanSphincsTest
+[PASS] test_digit_sum() (gas: 355961305)
+[PASS] test_python_counter_fedcc3cc() (gas: 319053590)
+Logs:
+  python_counter_fedcc3cc: signature bytes: 5646
+  python_counter_fedcc3cc: calldata bytes: 5860
+  python_counter_fedcc3cc: calldata zero bytes: 160
+  python_counter_fedcc3cc: execution gas (call, warm): 81977
+
+[PASS] test_python_key0_0() (gas: 318957092)
+Logs:
+  python_key0_0: signature bytes: 5646
+  python_key0_0: calldata bytes: 5860
+  python_key0_0: calldata zero bytes: 170
+  python_key0_0: execution gas (call, warm): 81919
+
+[PASS] test_python_key0_1() (gas: 318881771)
+Logs:
+  python_key0_1: signature bytes: 5646
+  python_key0_1: calldata bytes: 5860
+  python_key0_1: calldata zero bytes: 170
+  python_key0_1: execution gas (call, warm): 81867
+
+[PASS] test_python_key1_2() (gas: 318794200)
+Logs:
+  python_key1_2: signature bytes: 5646
+  python_key1_2: calldata bytes: 5860
+  python_key1_2: calldata zero bytes: 159
+  python_key1_2: execution gas (call, warm): 81858
+
+[PASS] test_python_key1_3() (gas: 318926657)
+Logs:
+  python_key1_3: signature bytes: 5646
+  python_key1_3: calldata bytes: 5860
+  python_key1_3: calldata zero bytes: 163
+  python_key1_3: execution gas (call, warm): 81949
+
+[PASS] test_python_root_bit0() (gas: 91209)
+[PASS] test_python_root_bit100() (gas: 91169)
+[PASS] test_python_root_bit109() (gas: 90899)
+[PASS] test_python_root_bit118() (gas: 90789)
+[PASS] test_python_root_bit127() (gas: 91184)
+[PASS] test_python_root_bit128() (gas: 90777)
+[PASS] test_python_root_bit137() (gas: 91042)
+[PASS] test_python_root_bit143() (gas: 91132)
+[PASS] test_python_root_bit18() (gas: 91372)
+[PASS] test_python_root_bit27() (gas: 91362)
+[PASS] test_python_root_bit36() (gas: 90934)
+[PASS] test_python_root_bit45() (gas: 90812)
+[PASS] test_python_root_bit54() (gas: 91090)
+[PASS] test_python_root_bit63() (gas: 91513)
+[PASS] test_python_root_bit64() (gas: 91257)
+[PASS] test_python_root_bit73() (gas: 91203)
+[PASS] test_python_root_bit82() (gas: 90744)
+[PASS] test_python_root_bit9() (gas: 90643)
+[PASS] test_python_root_bit91() (gas: 91343)
+[PASS] test_python_second_counter() (gas: 319031099)
+Logs:
+  python_second_counter: signature bytes: 5646
+  python_second_counter: calldata bytes: 5860
+  python_second_counter: calldata zero bytes: 163
+  python_second_counter: execution gas (call, warm): 81982
+
+[PASS] test_python_sum_above_layer0() (gas: 32603)
+[PASS] test_python_sum_above_layer1() (gas: 51625)
+[PASS] test_python_sum_above_layer2() (gas: 70701)
+[PASS] test_python_sum_below_layer0() (gas: 32757)
+[PASS] test_python_sum_below_layer1() (gas: 51955)
+[PASS] test_python_sum_below_layer2() (gas: 70767)
+[PASS] test_python_top_leaf_15aaa() (gas: 318805672)
+Logs:
+  python_top_leaf_15aaa: signature bytes: 5646
+  python_top_leaf_15aaa: calldata bytes: 5860
+  python_top_leaf_15aaa: calldata zero bytes: 168
+  python_top_leaf_15aaa: execution gas (call, warm): 81879
+
+[PASS] test_python_top_leaf_20000() (gas: 319111901)
+Logs:
+  python_top_leaf_20000: signature bytes: 5646
+  python_top_leaf_20000: calldata bytes: 5860
+  python_top_leaf_20000: calldata zero bytes: 159
+  python_top_leaf_20000: execution gas (call, warm): 81962
+
+[PASS] test_python_top_leaf_2a555() (gas: 318823393)
+Logs:
+  python_top_leaf_2a555: signature bytes: 5646
+  python_top_leaf_2a555: calldata bytes: 5860
+  python_top_leaf_2a555: calldata zero bytes: 166
+  python_top_leaf_2a555: execution gas (call, warm): 81845
+
+[PASS] test_python_top_leaf_3ffff() (gas: 318654634)
+Logs:
+  python_top_leaf_3ffff: signature bytes: 5646
+  python_top_leaf_3ffff: calldata bytes: 5860
+  python_top_leaf_3ffff: calldata zero bytes: 160
+  python_top_leaf_3ffff: execution gas (call, warm): 81807
+
+Suite result: ok. 36 passed; 0 failed; 0 skipped; finished in 12.71s (66.21s CPU time)
+
+Ran 1 test suite in 12.72s (12.71s CPU time): 36 tests passed, 0 failed, 0 skipped (36 total tests)

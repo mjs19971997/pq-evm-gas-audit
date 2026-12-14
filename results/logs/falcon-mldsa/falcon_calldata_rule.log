@@ -1,0 +1,44 @@
+=== source bytes (NIST KAT vector 0) ===
+  pk                 : 897 B
+  sm (sig||msg)      : 691 B
+  mlen               : 33 B
+  sig = sm minus msg : 658 B
+  nominal Falcon-512 signature size (spec) : 666 B
+
+=== candidate inclusion rules ===
+
+R1  abi.encode(pk, sm, msg), NO selector   [Addendum B / 4.5 as published]
+    calldata bytes            : 1888
+    zero bytes                : 264   (14.0%)
+    tokens, ACTUAL  (z + 4nz) :    6760   floor = 21000+10t =    88600
+    tokens, WORST   (4 x len) :    7552   floor = 21000+10t =    96520
+
+R2  selector + abi.encode(pk, sig, msg)    [full tx calldata, key shipped]
+    calldata bytes            : 1860
+    zero bytes                : 264   (14.2%)
+    tokens, ACTUAL  (z + 4nz) :    6648   floor = 21000+10t =    87480
+    tokens, WORST   (4 x len) :    7440   floor = 21000+10t =    95400
+
+R3  selector + abi.encode(sig, msg)        [key pre-registered on-chain]
+    calldata bytes            : 868
+    zero bytes                : 168   (19.4%)
+    tokens, ACTUAL  (z + 4nz) :    2968   floor = 21000+10t =    50680
+    tokens, WORST   (4 x len) :    3472   floor = 21000+10t =    55720
+
+R4  raw concatenation pk||sig||msg, no ABI [theoretical minimum]
+    calldata bytes            : 1588
+    zero bytes                : 6   (0.4%)
+    tokens, ACTUAL  (z + 4nz) :    6334   floor = 21000+10t =    84340
+    tokens, WORST   (4 x len) :    6352   floor = 21000+10t =    84520
+
+R5  raw concatenation sig||msg, no ABI     [minimum, key pre-registered]
+    calldata bytes            : 691
+    zero bytes                : 0   (0.0%)
+    tokens, ACTUAL  (z + 4nz) :    2764   floor = 21000+10t =    48640
+    tokens, WORST   (4 x len) :    2764   floor = 21000+10t =    48640
+
+=== where 88,600 and 96,520 come from ===
+  Both used the SAME byte string: R1, 1888 bytes.
+  88,600 = 21000 + 10 * 6760  (ACTUAL zero/non-zero split)
+  96,520 = 21000 + 10 * 7552  (WORST case, every byte counted non-zero)
+  difference = 7920 gas, entirely from 264 zero bytes counted at 4 instead of 1.

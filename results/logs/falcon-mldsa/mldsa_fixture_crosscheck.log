@@ -1,0 +1,15 @@
+corpus records parsed independently : 100
+record 0: pk=1312B sm=2453B mlen=33 -> sig=2420B msg=33B
+dilithium_py verifies record 0      : True
+E2E.t.sol KAT_PK constant           : 1312B
+MATCHES corpus record 0 pk          : True
+shard kat_0.hex records             : 25
+  expanded pk blobs                 : 25 x 20544B
+  all MUST-ACCEPT (expect all true) : True
+  labels[0]                         : KAT0
+  shard msg[0] == corpus msg0      : True
+  shard sig[0] == corpus sig0      : True
+  shard signatures verifying under dilithium_py: 25 good, 0 bad
+CROSS-CHECK PASSED: shard record 0 is byte-identical to the independently
+parsed corpus record 0, that record verifies under dilithium_py, and its
+public key is the same one the already-passing E2E suite uses.

@@ -1,0 +1,5 @@
+Submodule 'lib/forge-std' (https://github.com/foundry-rs/forge-std) registered for path 'lib/forge-std'
+Cloning into 'C:/Dao/pq-gas-bench-hashsig/ext/sphincs-minus/repo/lib/forge-std'...
+From https://github.com/foundry-rs/forge-std
+ * branch            0844d7e1fc5e60d77b68e469bff60265f236c398 -> FETCH_HEAD
+Submodule path 'lib/forge-std': checked out '0844d7e1fc5e60d77b68e469bff60265f236c398'

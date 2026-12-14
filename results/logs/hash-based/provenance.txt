@@ -1,0 +1,20 @@
+=== PROVENANCE 2026-12-14T05:11:58Z ===
+--- forge ---
+forge Version: 1.10.1
+Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+Build Timestamp: 2026-11-26T18:58:16.215539000Z (1795719496)
+Build Profile: build
+--- python ---
+Python 3.12.7
+--- repos ---
+lean-sphincs     a6d1db60a25539857124079b45ddc0c08d9fca65  2026-12-12 15:58:35 +0000  ci: pin the elan installer to a commit (#96)
+sphincs-minus    041097ee0e1bbd1c264dbf8a2e3908b883e51d15  2026-12-09 23:50:18 +0100  README: the Sepolia verifier without the name of the repository that deployed it
+poqeth           79c779cd61e8215d56b2583ddd4269b2647fcb33  2026-12-10 07:47:01 +0100  Merge pull request #2 from Srizdebnath/fix/pqc-security-and-gas
+--- licences ---
+lean-sphincs : LICENSE-APACHE LICENSE-MIT 
+sphincs-minus: MIT License
+poqeth       : 0 licence files; SPDX in src: // SPDX-License-Identifier: UNLICENSED
+--- harness source hashes ---
+f12b0f0beafafae0b6d71f5877da4e96ccd5dbb5e083c8f817e3e257221bf50e *harness/src/LeanSphincs.sol
+6bab83627a7a600c5433617f5e85a59b54e375ef2dc8471ebf6c45f78d2cc079 *harness/src/LeanSphincsLayeredAsm.sol
+9ee407b888abb9b6b4ea8a0c8fb6c2c0023d2d751608ec263d177e16f9039b5c *harness/src/SlhDsaSha2_128_24.sol
