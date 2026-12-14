@@ -1,0 +1,19 @@
+Signatures of EXACTLY 3,856 bytes (the SLH-DSA-SHA2-128-24 length), whole repo:
+  69ddae66061a2883  ['.\\legacy\\test\\SLH-DSA-SHA2-128-24-KAT.t.sol']
+  89979dd81ea4e866  ['.\\legacy\\signers\\slhvk-sha2-128-24\\kat-counter0.json']
+  => 2 distinct
+
+All long hex blob lengths present in the repo, by byte size (shows the other schemes):
+    3688 B : ['frame8141_two_accounts.json']
+    3856 B : ['SLH-DSA-SHA2-128-24-KAT.t.sol', 'kat-counter0.json']
+    4148 B : ['leansphincs23-keccak-kat.json']
+    4164 B : ['leansphincs-s-keccak-kat.json']
+    4660 B : ['leansphincs-f-keccak-kat.json', 'safe_pq_owners_frame.json']
+    4822 B : ['safe_pq_owners_frame.json']
+    5220 B : ['safe_pq_owners_frame.json']
+    5684 B : ['leansphincs-keccak-kat.json']
+    7739 B : ['leansphincs-layered-ethlib.json']
+    7740 B : ['leansphincs-layered-ethlib.json', 'leansphincs-layered-keccak-kat.json']
+    7741 B : ['leansphincs-layered-ethlib.json']
+    9579 B : ['safe_pq_owners_frame.json']
+    9988 B : ['safe_pq_owners_frame.json']

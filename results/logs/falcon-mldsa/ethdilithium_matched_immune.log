@@ -1,0 +1,41 @@
+Compiling 7 files with Solc 0.8.30
+Solc 0.8.30 finished in 154.19s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+ --> test/dilithium_internal.sol:8:5:
+  |
+8 |     function expose_verify_internal(PubKey memory pk, bytes memory m_prime, Signature memory signature)
+  |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+ --> test/ethdilithium_internal.sol:8:5:
+  |
+8 |     function expose_verify_internal(PubKey memory pk, bytes memory m_prime, Signature memory signature)
+  |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 3 tests for test/ProbeE_dilithium_matched.t.sol:ProbeEMatched
+[PASS] test_K1_matched_NIST() (gas: 37852256)
+Logs:
+  Deployed PK at: 0x34A1D3fff3958843C43aD80F30b94c510645C316
+  K1 NIST-compliant, msg 32 B, immune bracket: 8100243
+     signature bytes: 2420
+
+[PASS] test_K2_matched_ETH() (gas: 31318304)
+Logs:
+  Deployed PK at: 0x34A1D3fff3958843C43aD80F30b94c510645C316
+  K2 EVM-adapted,  msg 32 B, immune bracket: 4833397
+     signature bytes: 2420
+
+[PASS] test_K3_hashSiteDecomposition() (gas: 2534724)
+Logs:
+  K3 site 1 mu        NIST/ETH: 228260 879
+  K3 site 2 finalHash NIST/ETH: 1461158 1769
+  K3 site 3 sampleInB NIST/ETH: 776352 42776
+  K3 hash-term total  NIST    : 2465770
+  K3 hash-term total  ETH     : 45424
+  K3 hash-term difference     : 2420346
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 3.65s (7.22s CPU time)
+
+Ran 1 test suite in 3.66s (3.65s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

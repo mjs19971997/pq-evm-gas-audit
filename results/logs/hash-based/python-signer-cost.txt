@@ -1,0 +1,17 @@
+measured hashlib.sha256 throughput on this machine:
+   102-byte input : 186,507 hashes/sec
+   118-byte input : 179,740 hashes/sec
+    82-byte input : 170,529 hashes/sec
+
+parameters (from the signer): n=16 w=4 len=68 k=6 h'=22 a=24 d=1
+
+exactly-counted SHA-256 invocations for ONE fresh keypair + ONE signature:
+  XMSS keygen : 2^22 leaves x 273 + 4,194,303 internal = 1,149,239,295
+  FORS sign   : 6 trees x (2^24 x 2 + 2^24-1)            = 301,989,882
+  TOTAL                                                  = 1,451,229,177
+
+at the measured 186,507 hashes/sec (102-byte inputs, single core):
+  7,781 seconds = 2.2 hours = 0.09 days  (pure-Python path)
+
+For comparison, one ADDITIONAL signature under an EXISTING key (FORS only):
+  301,989,882 hashes = 0.45 hours

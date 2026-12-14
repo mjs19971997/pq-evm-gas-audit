@@ -1256,3 +1256,219 @@ Monotone in raw bytes across six schemes and three signature families, with the 
 | R4-basis table | **added** (E2), zero bytes counted from vector data |
 | regime split (A5) | **unchanged under R4** — both keccak rows still floor-bound, with 67% and 127% margin |
 | precompile-quote ratios for hash-based schemes | **relabelled**: no SLH-DSA precompile EIP exists, so the ÷3,000 column is a cross-scheme reference, not a like-for-like |
+
+---
+
+# ADDENDUM F — attempting a vector sweep for SLH-DSA-SHA2-128-24
+
+**Outcome: no further positive vector was obtained. Coverage stays at 2 positive vectors and 789
+negative inputs.** The reason is specific and is given per route below, with measured numbers rather
+than an assertion of difficulty. One route — the fastest one — was stopped by a permission boundary
+in this environment rather than by anything about the repository, and that is stated plainly in F4
+so it is not mistaken for a technical finding.
+
+The parallel track's ML-DSA fix (placing an interpreter at the hardcoded relative path the test
+expects) was tried first as suggested. **It does not transfer**, for a reason worth recording: the
+128-24 blocker is not the interpreter path.
+
+## F1. What the FFI gate actually calls
+
+`test/SLH-DSA-SHA2-128-24-Test.t.sol` and `-CalldataGas.t.sol` invoke, via `vm.ffi`:
+
+```
+python3  script/slh_dsa_sha2_128_24_fast_signer.py  <master_sk>  <msg>
+```
+
+`python3` is not on this machine's `PATH`, so the ML-DSA-style fix applies at that layer. But
+`fast_signer.py` is only a wrapper: it requires a **compiled C binary** at
+`signers/sphincsplus-128-24/slhdsa-sha2-128-24`, refuses to run without it
+(`if not os.path.isfile(BIN_PATH): eprint("  C binary not found")`), and additionally refuses a
+binary older than its sources. So satisfying the interpreter path yields an immediate, clean
+failure one layer down. **The gate is a missing compiled artefact, not a path.**
+
+## F2. The repository holds exactly two 128-24 signatures — checked, not assumed
+
+Before generating anything, the whole repository was searched for any further committed vector:
+every hex run of exactly 7,712 characters (3,856 bytes), with boundary assertions on **both** sides
+so that the tail of a longer signature cannot masquerade as a match.
+
+```
+Signatures of EXACTLY 3,856 bytes, whole repo:
+  69ddae66061a2883  legacy/test/SLH-DSA-SHA2-128-24-KAT.t.sol
+  89979dd81ea4e866  legacy/signers/slhvk-sha2-128-24/kat-counter0.json
+  => 2 distinct
+```
+
+Those are vectors 1 and 2, both already in use. The same sweep catalogued every long hex blob in the
+repository by length — 3,688 / 4,148 / 4,164 / 4,660 / 4,822 / 5,220 / 5,684 / 7,739 / 7,740 /
+7,741 / 9,579 / 9,988 bytes — all belonging to other schemes (leanSphincs variants, C13, Safe PQ
+owners). **No third 128-24 vector exists in committed data.** `logs/vector-hunt.txt`.
+
+A first pass of this search reported 61 matches; that regex lacked a left boundary and was matching
+the final 7,712 characters of longer signatures. The corrected count is 2. Recorded because it is
+the same class of error the study documents, caught in its own tooling.
+
+## F3. Routes to generating a new vector, and why each is closed
+
+| route | requires | status on this machine |
+| --- | --- | --- |
+| `fast_signer.py` (C reference) | compiled `slhdsa-sha2-128-24` | **blocked** — no C toolchain: `gcc`, `cc`, `clang`, `cl`, `make`, `mingw32-make` all absent |
+| `gpu_signer.py` (`slhvk-sha2-128-24`) | Vulkan compute + a C toolchain | **blocked** — same missing toolchain, plus Vulkan compute shaders |
+| `signers/noble-slh-dsa` (pure JS) | Node ≥ 20.19.0, and a patch to the installed noble package | **available but not run** — see F4 |
+| `slh_dsa_sha2_128_24_signer.py` (pure Python) | stdlib only | **works, and is correct — but see F5 for its measured cost** |
+
+Node **is** present (v20.18.0 at `C:\nodejs\node-v20.18.0-win-x64`), and `npm ci --ignore-scripts`
+installed the four pinned packages successfully (`@noble/post-quantum@0.6.1`,
+`@noble/hashes@2.2.0`, plus two transitive), with one engine warning: noble requires Node ≥ 20.19.0
+against 20.18.0 here. So the JS route got as far as having its dependencies in place.
+
+## F4. The JS route was stopped by a permission boundary, not by the repository
+
+The noble signer does not work out of the box at this parameter set: noble implements stock FIPS 205
+and its `gen()` engine is module-internal and hardcodes `w = 16` and a 2-byte key-pair-address
+field, while 128-24 needs `w = 4` and a 4-byte field (because `h' = 22` makes the leaf index exceed
+2¹⁶). The repository's `patch-noble.mjs` therefore applies six asserted edits **to the installed
+`node_modules/@noble/post-quantum/slh-dsa.js`** and emits `build/slh-dsa-w4.mjs`.
+
+Running that step was **declined by this environment's permission controls** — rewriting the source
+of an installed dependency is exactly the shape of action those controls exist to catch, and that
+judgement is reasonable. The step was not retried by another tool, in smaller pieces, or via a
+script, and no attempt was made to work around it.
+
+This is an environment constraint, and it should not be written up as a property of the repository
+or of the scheme. Stated for the record so the Limitations section can be precise: **the fastest
+available route to a 128-24 vector sweep was not attempted to completion here, and its feasibility
+is therefore untested rather than disproved.** What the repository itself claims for that route is
+that it reproduces the pinned KAT byte-for-byte (its "Gate B", `kat-check.mjs`); this probe neither
+confirms nor contradicts that claim.
+
+Two consequences follow, and only the second is a finding:
+
+1. If a sweep is wanted, this is the route to authorise — it needs one patch step against pinned,
+   lockfile-verified dependencies in an isolated directory, and the repository ships its own
+   validation gate for it.
+2. Independently of permissions, the route carries a methodological cost worth noting: it requires
+   **editing a cryptographic dependency's source** to reach the parameter set. A sweep produced that
+   way is validated only by the repository's own cross-check against the C reference and the pinned
+   KAT. For a paper that argues about provenance, a vector set generated by a locally patched
+   library is weaker evidence than the two vectors already in hand, one of which was verified
+   on-chain by its authors on two public networks (Sepolia `0x12B712ad…`, ethrex
+   `0xa191d779…`, per `kat-counter0.json`).
+
+## F5. The pure-Python signer works — and its cost is the real answer
+
+This is the finding that makes "no further vector" precise rather than vague.
+
+`script/slh_dsa_sha2_128_24_signer.py` imports **stdlib only** (`sys, os, time, hmac, hashlib,
+struct, argparse`), performs no file, network or subprocess activity (audited by grep for
+`os.`, `open(`, `socket`, `urllib`, `requests`, `subprocess`, `exec`, `eval`, `shutil` — no hits),
+and carries its own `slh_verify`. **It runs on Windows unmodified**, at reduced parameters:
+
+```
+$ python -I script/slh_dsa_sha2_128_24_signer.py 0x1111...1111 0xdeadbeef00...00 0 --height 12 --a 10
+  pk_seed = 0x750e7b30f37700dd...
+  Building XMSS root (2^12 leaves)... slow
+  pk_root = 0xd3892e4f4061d0cc...  (19.7s)
+  digest = 0x3c4906ce2b71465a...  leaf_idx = 827
+  FORS (6 trees of 2^10 leaves)...
+  XMSS layer 0 (2^12 leaves)...
+  Local verify OK.  Sig: 2352 B.  Total: 40.9s
+```
+
+**A partial control already falls out of this.** `pk_seed` depends only on `master_sk`, not on
+`h'`/`a`, and the reduced run produced `0x750e7b30f37700dd…` — matching the pinned KAT's
+`SEED = 0x750e7b30f37700dd14b20a5c647bb936…` exactly on the bytes the signer prints. So the key
+derivation path agrees with the vector already in the report, on this machine, today. That is not a
+third vector, but it does show the generator is not broken; it is only too slow.
+
+### Why it is too slow, counted exactly
+
+The loop bounds are read from the signer itself, not assumed: `xmss_root_and_path` runs
+`for kp in range(1 << h')`, each leaf calling `wots_pk_only`, which runs `for i in range(L)` with
+`L = 68`, each chain being 1 `PRF` + `(W−1) = 3` `F` calls, plus one `T_l` compress — **273 SHA-256
+invocations per leaf**. `build_fors_subtree` runs `for j in range(1 << a)` at 1 `PRF` + 1 `F` per
+leaf plus internal `H`. And `xmss_root_and_path` is called **twice** per signature — once in
+`main()` for `pk_root` (line 524) and once inside `slh_sign()` for the auth path (line 384).
+
+| quantity | at NIST h'=22, a=24 |
+| --- | ---: |
+| XMSS tree pass | 1,149,239,295 SHA-256 |
+| XMSS passes per signature | ×2 = 2,298,478,590 |
+| FORS (k=6 trees of 2²⁴) | 301,989,882 |
+| **total per vector, from scratch** | **2,600,468,472** |
+
+Measured rate, from **two** reduced-parameter runs, so the linear-in-hash-count model is checked
+rather than assumed:
+
+| run | exact hash count | wall | effective rate |
+| --- | ---: | ---: | ---: |
+| `h'=12 a=10` | 2,263,032 | 40.9 s | 55,331 /sec |
+| `h'=14 a=10` | 8,996,856 | 170.0 s | 52,923 /sec |
+
+The two rates agree to **95.6%** across a 4× change in work, which supports scaling by hash count.
+Mean **54,127 effective hashes/sec**. (This machine's raw `hashlib.sha256` rate on 102-byte inputs
+measures 186,507/sec, so the signer carries ≈3.4× interpreter overhead around each hash — address
+construction, slicing, list work.)
+
+| | at the mean 54,127 eff. hashes/sec |
+| --- | ---: |
+| first vector | **13.3 hours** |
+| each further vector | **13.3 hours** (the signer rebuilds the XMSS tree every run) |
+| with a cached tree: one-off build | 5.9 hours |
+| with a cached tree: per vector thereafter | 7.4 hours |
+| **a 10-vector sweep, as the signer stands** | **133.5 hours** |
+
+`logs/python-signer-cost.txt`, `logs/signer-cost-model.txt`, `logs/sig-h12-a10.err`.
+
+So the pure-Python route is not impossible — it is **correct but costs 13.3 measured hours per vector**, and a
+sweep of the kind requested is ~133 hours. No such run was launched: that is days of the user's
+machine for a handful of vectors, and the decision to spend it is not this probe's to take. Nothing
+here is estimated — the work counts are exact and the rate is measured; the hours are those two
+divided, and are labelled as such.
+
+## F6. Coverage as it now stands, counts exactly as printed
+
+Full harness run, all four suites (`logs/harness-full-final.log`):
+
+```
+Ran 4 test suites: 53 tests passed, 0 failed, 0 skipped (53 total tests)
+```
+
+| scheme | positive vectors | negative inputs | provenance of the positives |
+| --- | ---: | ---: | --- |
+| SLH-DSA-SHA2-128s (FIPS 205, approved) | **4** | **24** | NIST ACVP, verified byte-for-byte against NIST's own `prompt.json` (A3) |
+| leanSPHINCS 18+5+5 | **10** | — | generated by the upstream Python signer, committed inline; reproduce upstream's `gas.json` byte-exactly |
+| leanSPHINCS-layered 10+8+8 | **6** | — | committed KAT fixture, cross-validated upstream against EthLib's Lean spec |
+| **SLH-DSA-SHA2-128-24** | **2** | **789** | pinned KAT + `kat-counter0.json`; the latter verified on-chain by its authors on Sepolia and ethrex |
+
+The 128-24 row is unchanged by this addendum and remains the thinnest positive coverage in the
+study. What has changed is that the reason is now specific: **not "the signer is FFI-gated", but
+"the C and GPU signers cannot be built here for want of a C toolchain, the JS signer requires
+patching an installed dependency which this environment declines, and the pure-Python signer is
+correct but costs 13.3 measured hours per vector."**
+
+Suggested Limitations wording, which the paper can use directly:
+
+> SLH-DSA-SHA2-128-24 rests on two positive known-answer vectors and 789 constructed negative
+> inputs, of which none was accepted. No further positive vector exists in the implementation's
+> repository, and generating one requires either a C toolchain that was unavailable, or a
+> pure-Python reference signer measured at 13.3 hours per vector at the NIST parameters. The
+> approved-standard row (SLH-DSA-SHA2-128s) carries 4 positive and 24 negative official NIST ACVP
+> vectors and should be preferred wherever a single standards-anchored figure is cited.
+
+## F7. Net effect
+
+| item | change |
+| --- | --- |
+| positive vectors for 128-24 | **unchanged at 2** — no third vector obtained |
+| negative inputs for 128-24 | unchanged at 789, 0 accepted |
+| measured gas figures | **none** — nothing in §§3, A3, B1–B5, E2 moved |
+| the stated reason in Limitations | **replaced** — from "FFI-gated" to the four specific route failures in F3–F5 |
+| new: committed-vector census | exactly 2 signatures of 3,856 bytes exist repo-wide (F2) |
+| new: generator sanity | the pure-Python signer runs on Windows and reproduces the pinned KAT's `pk_seed` (F5) |
+| untested rather than disproved | the JS route (F4) — blocked by environment permissions, not by the repository |
+
+Also recorded, per the note accompanying this task: **no Solidity verifier exists in the public
+domain for the full FIPS 205 192 or 256 parameter sets**, so that part of the coverage gap is not
+closable and stays a stated limitation. This probe did not search for one beyond the survey in §1
+and A3, and makes no claim about it.

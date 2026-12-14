@@ -1,0 +1,10 @@
+  pk_seed = 0x750e7b30f37700dd…
+  Building XMSS root (2^12 leaves)… slow
+  pk_root = 0xd3892e4f4061d0cc…  (19.7s)
+  digest = 0x3c4906ce2b71465a…  leaf_idx = 827
+  FORS (6 trees of 2^10 leaves)…
+    fors 2/6 done
+    fors 4/6 done
+    fors 6/6 done
+  XMSS layer 0 (2^12 leaves)…
+  Local verify OK.  Sig: 2352 B.  Total: 40.9s

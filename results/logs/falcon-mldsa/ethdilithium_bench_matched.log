@@ -1,0 +1,50 @@
+Compiling 40 files with Solc 0.8.30
+Solc 0.8.30 finished in 151.74s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> test/benchmarks.t.sol:23:9:
+   |
+23 |         uint256[] memory c = sampleInBallNist(cTilde, TAU, q);
+   |         ^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/benchmarks.t.sol:30:9:
+   |
+30 |         uint256[] memory c = sampleInBallKeccakPrng(cTilde, TAU, q);
+   |         ^^^^^^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to pure
+ --> test/dilithium_internal.sol:8:5:
+  |
+8 |     function expose_verify_internal(PubKey memory pk, bytes memory m_prime, Signature memory signature)
+  |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+ --> test/ethdilithium_internal.sol:8:5:
+  |
+8 |     function expose_verify_internal(PubKey memory pk, bytes memory m_prime, Signature memory signature)
+  |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 4 tests for test/benchmarks.t.sol:BenchmarksTest
+[PASS] testMLDSA() (gas: 29751638)
+Logs:
+  Deployed PK at: 0x34A1D3fff3958843C43aD80F30b94c510645C316
+  Gas used: 8103501
+
+[PASS] testMLDSAETH() (gas: 26484594)
+Logs:
+  Deployed PK at: 0x34A1D3fff3958843C43aD80F30b94c510645C316
+  Gas used: 4836664
+
+[PASS] testSampleInBallETH() (gas: 29369)
+Logs:
+  Gas used:  25975
+
+[PASS] testSampleInBallNIST() (gas: 547399)
+Logs:
+  Gas used:  543752
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 3.52s (6.98s CPU time)
+
+Ran 1 test suite in 3.52s (3.52s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

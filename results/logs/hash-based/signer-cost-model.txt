@@ -1,0 +1,17 @@
+measured reduced-parameter runs of script/slh_dsa_sha2_128_24_signer.py:
+  h'=12 a=10:    2,263,032 hashes in    40.9 s  ->    55,331 effective hashes/sec
+  h'=14 a=10:    8,996,856 hashes in   170.0 s  ->    52,923 effective hashes/sec
+  rate agreement across the two sizes: 95.6%  (a linear model in hash count is supported)
+
+exact work at NIST parameters (h'=22, a=24):
+  XMSS tree pass : 1,149,239,295  (x2 passes = 2,298,478,590)
+  FORS           : 301,989,882
+  TOTAL per vector from scratch = 2,600,468,472
+
+at the measured 54,127 effective hashes/sec:
+  first vector            :    13.3 hours
+  each further vector     :    13.3 hours (the signer rebuilds the XMSS tree every run)
+  best case with a cached tree (FORS + one auth-path pass):
+                                7.4 hours per vector after a 5.9 h one-off build
+
+  a 10-vector sweep, as the signer stands :   133.5 hours
